@@ -1,0 +1,10 @@
+/.local/
+/artifacts/
+/.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.sln.docstates
+*.binlog
+TestResults/
