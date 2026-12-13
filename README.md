@@ -18,6 +18,14 @@ Set-Location D:\WinUI3Starter
 
 Build 和 Run 默认使用 Debug，Publish 默认使用 Release。用 -Configuration Release 或 -Configuration Debug 可显式指定配置。直接运行发布目录中的 WinUI3Starter.exe 时，需保留同目录内的运行时文件。
 
+## 自动构建与发布
+
+推送到 `main` 或向 `main` 提交拉取请求时，GitHub Actions 会构建 Windows x64 Release 配置。
+
+要发布版本，在推送到 `main` 的提交标题或正文中写入一个独立的三段版本号，例如 `发布 v1.2.3` 或 `修复登录问题，发布 1.2.4`。工作流会构建该提交，将版本写入程序集，创建对应的 `v` 标签和 GitHub Release，并上传免安装包。用户可以从[仓库发布页](https://github.com/surgar04/hoyotool/releases)下载形如 `hoyotool-v1.2.3-win-x64.zip` 的附件，完整解压后运行 `WinUI3Starter.exe`。
+
+带后缀的版本（如 `v1.3.0-beta.1`）会标记为预发布。一次推送可以发布多个版本，每个版本使用单独的提交和唯一的版本号。普通提交中提到的独立三段版本号也会触发发布。
+
 ## 工程布局
 
 | 路径 | 用途 |

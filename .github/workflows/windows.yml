@@ -1,0 +1,78 @@
+name: Windows build and release
+
+on:
+  workflow_call:
+    inputs:
+      commit:
+        required: true
+        type: string
+      version:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Windows x64
+    runs-on: windows-2025
+    env:
+      DOTNET_INSTALL_DIR: 'D:\CSharp\dotnet-x64'
+      RELEASE_VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.commit }}
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - name: Build
+        shell: pwsh
+        run: |
+          if ($env:RELEASE_VERSION) { $env:Version = $env:RELEASE_VERSION }
+          ./scripts/dev.ps1 Build -Configuration Release
+      - name: Package Windows x64
+        if: inputs.version != ''
+        shell: pwsh
+        run: |
+          $env:Version = $env:RELEASE_VERSION
+          ./scripts/dev.ps1 Publish -Configuration Release
+          $source = 'artifacts/publish/WinUI3Starter/release_win-x64'
+          if (!(Test-Path "$source/WinUI3Starter.exe" -PathType Leaf)) { throw 'Published executable missing' }
+          $archive = "artifacts/hoyotool-v$env:RELEASE_VERSION-win-x64.zip"
+          [IO.Compression.ZipFile]::CreateFromDirectory((Resolve-Path $source).Path, $archive)
+      - uses: actions/upload-artifact@v7
+        if: inputs.version != ''
+        with:
+          name: hoyotool-v${{ inputs.version }}-win-x64
+          path: artifacts/hoyotool-v${{ inputs.version }}-win-x64.zip
+          if-no-files-found: error
+          compression-level: 0
+
+  release:
+    name: Publish v${{ inputs.version }}
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && inputs.version != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: publish-v${{ inputs.version }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+      - uses: actions/download-artifact@v8
+        with:
+          name: hoyotool-v${{ inputs.version }}-win-x64
+          path: artifacts
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_VERSION: ${{ inputs.version }}
+          RELEASE_COMMIT: ${{ inputs.commit }}
+        run: bash .github/scripts/publish-release.sh
