@@ -1,0 +1,3044 @@
+{
+  "schema": 1,
+  "repository": "yoimiya-kokomi/miao-plugin",
+  "revision": "d0048a0ac0459fc2739279fb020cd977f3afbdbe",
+  "games": {
+    "gs": {
+      "10000002": {
+        "name": "神里绫华",
+        "element": "cryo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000002/face.png",
+            "source": "resources/meta-gs/character/神里绫华/imgs/face.webp",
+            "sha": "ed599c943a4fe43fa1503064b2a040ae5f64f0be"
+          },
+          "face-q": {
+            "path": "gs/10000002/face-q.png",
+            "source": "resources/meta-gs/character/神里绫华/imgs/face-q.webp",
+            "sha": "4d984323356a3759d542a4edf5136d668045a1d8"
+          }
+        }
+      },
+      "10000003": {
+        "name": "琴",
+        "element": "anemo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000003/face.png",
+            "source": "resources/meta-gs/character/琴/imgs/face.webp",
+            "sha": "e02e0756de1e94ed24b1b4b9d4a899aacbc50c06"
+          },
+          "face-q": {
+            "path": "gs/10000003/face-q.png",
+            "source": "resources/meta-gs/character/琴/imgs/face-q.webp",
+            "sha": "faa1905232f0992e5b82406e4aa64112e39afacf"
+          }
+        }
+      },
+      "10000005": {
+        "name": "空",
+        "element": "multi",
+        "portraits": {
+          "face": {
+            "path": "gs/10000005/face.png",
+            "source": "resources/meta-gs/character/空/imgs/face.webp",
+            "sha": "b2b9d2cc33759605c30fb6ba2bd70178c6d9b418"
+          },
+          "face-q": {
+            "path": "gs/10000005/face-q.png",
+            "source": "resources/meta-gs/character/空/imgs/face-q.webp",
+            "sha": "455cd5145fb6d504b30b527301f4580d793d542f"
+          }
+        }
+      },
+      "10000006": {
+        "name": "丽莎",
+        "element": "electro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000006/face.png",
+            "source": "resources/meta-gs/character/丽莎/imgs/face.webp",
+            "sha": "11b85efac5861ebcbda996cf76a36e3ddf5f8376"
+          },
+          "face-q": {
+            "path": "gs/10000006/face-q.png",
+            "source": "resources/meta-gs/character/丽莎/imgs/face-q.webp",
+            "sha": "7c4075a6b5eaed1ac699d1673e7dd76c51f6c222"
+          }
+        }
+      },
+      "10000007": {
+        "name": "荧",
+        "element": "multi",
+        "portraits": {
+          "face": {
+            "path": "gs/10000007/face.png",
+            "source": "resources/meta-gs/character/荧/imgs/face.webp",
+            "sha": "e3e21234ad9a926eeb8c8fc9c698d60be99eeaff"
+          },
+          "face-q": {
+            "path": "gs/10000007/face-q.png",
+            "source": "resources/meta-gs/character/荧/imgs/face-q.webp",
+            "sha": "c9168bd03abfab5615c4ee46aefffb6717dc08ae"
+          }
+        }
+      },
+      "10000014": {
+        "name": "芭芭拉",
+        "element": "hydro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000014/face.png",
+            "source": "resources/meta-gs/character/芭芭拉/imgs/face.webp",
+            "sha": "51a623a26c59069d680784b2b5c4443789f99cd1"
+          },
+          "face-q": {
+            "path": "gs/10000014/face-q.png",
+            "source": "resources/meta-gs/character/芭芭拉/imgs/face-q.webp",
+            "sha": "b696b7ce16a5f6140ada7ed695ae346fecc5d2be"
+          }
+        }
+      },
+      "10000015": {
+        "name": "凯亚",
+        "element": "cryo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000015/face.png",
+            "source": "resources/meta-gs/character/凯亚/imgs/face.webp",
+            "sha": "b40abf5d75fec95c9d86d3efe2e237db0ce48b0e"
+          },
+          "face-q": {
+            "path": "gs/10000015/face-q.png",
+            "source": "resources/meta-gs/character/凯亚/imgs/face-q.webp",
+            "sha": "d79a361ce9b375b5863fba24d0a45ff5b7470771"
+          }
+        }
+      },
+      "10000016": {
+        "name": "迪卢克",
+        "element": "pyro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000016/face.png",
+            "source": "resources/meta-gs/character/迪卢克/imgs/face.webp",
+            "sha": "b0764c9f798d237cf6f3999c7704ff4fed0b7eaf"
+          },
+          "face-q": {
+            "path": "gs/10000016/face-q.png",
+            "source": "resources/meta-gs/character/迪卢克/imgs/face-q.webp",
+            "sha": "e371b293b3d3bdb958ab5bc4749afbb36f18110c"
+          }
+        }
+      },
+      "10000020": {
+        "name": "雷泽",
+        "element": "electro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000020/face.png",
+            "source": "resources/meta-gs/character/雷泽/imgs/face.webp",
+            "sha": "52aa3663375a85b6180472ba38b7f153a164679a"
+          },
+          "face-q": {
+            "path": "gs/10000020/face-q.png",
+            "source": "resources/meta-gs/character/雷泽/imgs/face-q.webp",
+            "sha": "993daff1550cdf8c6dc34577900808a7ea1efa2a"
+          }
+        }
+      },
+      "10000021": {
+        "name": "安柏",
+        "element": "pyro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000021/face.png",
+            "source": "resources/meta-gs/character/安柏/imgs/face.webp",
+            "sha": "46e6bfb6eb84deb0f4d48cbc42f3504df345bafa"
+          },
+          "face-q": {
+            "path": "gs/10000021/face-q.png",
+            "source": "resources/meta-gs/character/安柏/imgs/face-q.webp",
+            "sha": "f18f95007c678c1a5b06751294b2cfbcadd87469"
+          }
+        }
+      },
+      "10000022": {
+        "name": "温迪",
+        "element": "anemo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000022/face.png",
+            "source": "resources/meta-gs/character/温迪/imgs/face.webp",
+            "sha": "a9c7e78178a0d92401ed9a833ebd9fea1b996dfd"
+          },
+          "face-q": {
+            "path": "gs/10000022/face-q.png",
+            "source": "resources/meta-gs/character/温迪/imgs/face-q.webp",
+            "sha": "329d8ade6535a9cb25b6130f135fcb9ae7d350cf"
+          }
+        }
+      },
+      "10000023": {
+        "name": "香菱",
+        "element": "pyro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000023/face.png",
+            "source": "resources/meta-gs/character/香菱/imgs/face.webp",
+            "sha": "58a5bf8f73bb66c5ee76b258db311342b7139a68"
+          },
+          "face-q": {
+            "path": "gs/10000023/face-q.png",
+            "source": "resources/meta-gs/character/香菱/imgs/face-q.webp",
+            "sha": "b51c0a62784f05853b49f66b3c7e873c7b113ef7"
+          }
+        }
+      },
+      "10000024": {
+        "name": "北斗",
+        "element": "electro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000024/face.png",
+            "source": "resources/meta-gs/character/北斗/imgs/face.webp",
+            "sha": "ea4a6a12b1e697ceb15107b60c909c8df26366e0"
+          },
+          "face-q": {
+            "path": "gs/10000024/face-q.png",
+            "source": "resources/meta-gs/character/北斗/imgs/face-q.webp",
+            "sha": "1d099c69e3d9921b63654e20e5a93170b25c9bff"
+          }
+        }
+      },
+      "10000025": {
+        "name": "行秋",
+        "element": "hydro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000025/face.png",
+            "source": "resources/meta-gs/character/行秋/imgs/face.webp",
+            "sha": "8e1942516a46f02b7d5ab8634c29e03c97644fbc"
+          },
+          "face-q": {
+            "path": "gs/10000025/face-q.png",
+            "source": "resources/meta-gs/character/行秋/imgs/face-q.webp",
+            "sha": "24152e5a747c4e0b394ef54ad39e3f1dd11fc39c"
+          }
+        }
+      },
+      "10000026": {
+        "name": "魈",
+        "element": "anemo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000026/face.png",
+            "source": "resources/meta-gs/character/魈/imgs/face.webp",
+            "sha": "d1e2ba0f4401d1f61ca69aca7d7801a6e72ef60d"
+          },
+          "face-q": {
+            "path": "gs/10000026/face-q.png",
+            "source": "resources/meta-gs/character/魈/imgs/face-q.webp",
+            "sha": "9f06b129e493acddd5df9aa8c897e6b4493101c9"
+          }
+        }
+      },
+      "10000027": {
+        "name": "凝光",
+        "element": "geo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000027/face.png",
+            "source": "resources/meta-gs/character/凝光/imgs/face.webp",
+            "sha": "9535c27672b1b3164acdea333afa745f746d4b2f"
+          },
+          "face-q": {
+            "path": "gs/10000027/face-q.png",
+            "source": "resources/meta-gs/character/凝光/imgs/face-q.webp",
+            "sha": "73e2b545762c857b03e85815c31f69e83053cd64"
+          }
+        }
+      },
+      "10000029": {
+        "name": "可莉",
+        "element": "pyro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000029/face.png",
+            "source": "resources/meta-gs/character/可莉/imgs/face.webp",
+            "sha": "363b9debd2c24aac6ec5027670c1d3fa3907f625"
+          },
+          "face-q": {
+            "path": "gs/10000029/face-q.png",
+            "source": "resources/meta-gs/character/可莉/imgs/face-q.webp",
+            "sha": "22bc8d52c83876aa9fea782be5de4edc53fe836f"
+          }
+        }
+      },
+      "10000030": {
+        "name": "钟离",
+        "element": "geo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000030/face.png",
+            "source": "resources/meta-gs/character/钟离/imgs/face.webp",
+            "sha": "6659dc4e93de8f7fe7543b362c4760f34a6c745f"
+          },
+          "face-q": {
+            "path": "gs/10000030/face-q.png",
+            "source": "resources/meta-gs/character/钟离/imgs/face-q.webp",
+            "sha": "ef28279a647b7a1f97f6353237c1c463266c66cb"
+          }
+        }
+      },
+      "10000031": {
+        "name": "菲谢尔",
+        "element": "electro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000031/face.png",
+            "source": "resources/meta-gs/character/菲谢尔/imgs/face.webp",
+            "sha": "018690c0c1738a254497f82ea6057bc347e1d686"
+          },
+          "face-q": {
+            "path": "gs/10000031/face-q.png",
+            "source": "resources/meta-gs/character/菲谢尔/imgs/face-q.webp",
+            "sha": "a1086048e196c5cc9c0af7f32d1edd2dfec8811b"
+          }
+        }
+      },
+      "10000032": {
+        "name": "班尼特",
+        "element": "pyro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000032/face.png",
+            "source": "resources/meta-gs/character/班尼特/imgs/face.webp",
+            "sha": "f9681701000deec247f66f7928c05ec5d1d59b1f"
+          },
+          "face-q": {
+            "path": "gs/10000032/face-q.png",
+            "source": "resources/meta-gs/character/班尼特/imgs/face-q.webp",
+            "sha": "104543b5657a7821bdfb192dad1ac9c4d5baca32"
+          }
+        }
+      },
+      "10000033": {
+        "name": "达达利亚",
+        "element": "hydro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000033/face.png",
+            "source": "resources/meta-gs/character/达达利亚/imgs/face.webp",
+            "sha": "b8d63547d5bea422f761b94c61f9ad853b22c18d"
+          },
+          "face-q": {
+            "path": "gs/10000033/face-q.png",
+            "source": "resources/meta-gs/character/达达利亚/imgs/face-q.webp",
+            "sha": "c512ab8c9327874932494f88553beb471e068612"
+          }
+        }
+      },
+      "10000034": {
+        "name": "诺艾尔",
+        "element": "geo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000034/face.png",
+            "source": "resources/meta-gs/character/诺艾尔/imgs/face.webp",
+            "sha": "2ca4edf4301bd180ec7b23726c318724d93c952b"
+          },
+          "face-q": {
+            "path": "gs/10000034/face-q.png",
+            "source": "resources/meta-gs/character/诺艾尔/imgs/face-q.webp",
+            "sha": "f9f72e5100c1bf5c293230fdb02fbc3e2cb44d2f"
+          }
+        }
+      },
+      "10000035": {
+        "name": "七七",
+        "element": "cryo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000035/face.png",
+            "source": "resources/meta-gs/character/七七/imgs/face.webp",
+            "sha": "a0c5c5d4f11166771e963f249ac8cb0cad769dff"
+          },
+          "face-q": {
+            "path": "gs/10000035/face-q.png",
+            "source": "resources/meta-gs/character/七七/imgs/face-q.webp",
+            "sha": "267e86fec07c3d43dafdfd3da6c7ec95e2c3f0d3"
+          }
+        }
+      },
+      "10000036": {
+        "name": "重云",
+        "element": "cryo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000036/face.png",
+            "source": "resources/meta-gs/character/重云/imgs/face.webp",
+            "sha": "a6031bd5bf8228c0fabd5c6a6a0ab79489c69a15"
+          },
+          "face-q": {
+            "path": "gs/10000036/face-q.png",
+            "source": "resources/meta-gs/character/重云/imgs/face-q.webp",
+            "sha": "91ef8bb63c644530989b592d15e22a5f9f894932"
+          }
+        }
+      },
+      "10000037": {
+        "name": "甘雨",
+        "element": "cryo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000037/face.png",
+            "source": "resources/meta-gs/character/甘雨/imgs/face.webp",
+            "sha": "0c45eff163bd2069ef00a9e8c7831595fe0488e0"
+          },
+          "face-q": {
+            "path": "gs/10000037/face-q.png",
+            "source": "resources/meta-gs/character/甘雨/imgs/face-q.webp",
+            "sha": "8167652aa927d748db43b602027ff024de37178a"
+          }
+        }
+      },
+      "10000038": {
+        "name": "阿贝多",
+        "element": "geo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000038/face.png",
+            "source": "resources/meta-gs/character/阿贝多/imgs/face.webp",
+            "sha": "5f54fcc8b5f5a5b3a2f98d679a4035c1683762d9"
+          },
+          "face-q": {
+            "path": "gs/10000038/face-q.png",
+            "source": "resources/meta-gs/character/阿贝多/imgs/face-q.webp",
+            "sha": "fc22ddaf5ffc1b985ba0b5226e49791fad25abe0"
+          }
+        }
+      },
+      "10000039": {
+        "name": "迪奥娜",
+        "element": "cryo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000039/face.png",
+            "source": "resources/meta-gs/character/迪奥娜/imgs/face.webp",
+            "sha": "7074ab49f8cba14bb97e4fd83c3cc5099e404c5e"
+          },
+          "face-q": {
+            "path": "gs/10000039/face-q.png",
+            "source": "resources/meta-gs/character/迪奥娜/imgs/face-q.webp",
+            "sha": "1e9a85962502a299c2f4f2134e6d70e16b26216b"
+          }
+        }
+      },
+      "10000041": {
+        "name": "莫娜",
+        "element": "hydro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000041/face.png",
+            "source": "resources/meta-gs/character/莫娜/imgs/face.webp",
+            "sha": "b4405acfbb32d74ddeedc856d04e578d09a9fe0d"
+          },
+          "face-q": {
+            "path": "gs/10000041/face-q.png",
+            "source": "resources/meta-gs/character/莫娜/imgs/face-q.webp",
+            "sha": "741b81cf9e01063e2644d9f2a61c1f1972aefbf4"
+          }
+        }
+      },
+      "10000042": {
+        "name": "刻晴",
+        "element": "electro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000042/face.png",
+            "source": "resources/meta-gs/character/刻晴/imgs/face.webp",
+            "sha": "7c7ef028d8ada7832351e4a9a9ce80055c4ebefd"
+          },
+          "face-q": {
+            "path": "gs/10000042/face-q.png",
+            "source": "resources/meta-gs/character/刻晴/imgs/face-q.webp",
+            "sha": "fb05b160334a2a2ed2c088f2019f6ce02bb32bce"
+          }
+        }
+      },
+      "10000043": {
+        "name": "砂糖",
+        "element": "anemo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000043/face.png",
+            "source": "resources/meta-gs/character/砂糖/imgs/face.webp",
+            "sha": "5135caf19bda3568f74a1dafea04187a3095c8aa"
+          },
+          "face-q": {
+            "path": "gs/10000043/face-q.png",
+            "source": "resources/meta-gs/character/砂糖/imgs/face-q.webp",
+            "sha": "8eaab77f8170f16d581ea7faef0c116454677575"
+          }
+        }
+      },
+      "10000044": {
+        "name": "辛焱",
+        "element": "pyro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000044/face.png",
+            "source": "resources/meta-gs/character/辛焱/imgs/face.webp",
+            "sha": "e435dc4a08a921f99639ab29580b7f503d11c5a2"
+          },
+          "face-q": {
+            "path": "gs/10000044/face-q.png",
+            "source": "resources/meta-gs/character/辛焱/imgs/face-q.webp",
+            "sha": "7a22d750da2bf2ac20a2be5251894d0081503fc0"
+          }
+        }
+      },
+      "10000045": {
+        "name": "罗莎莉亚",
+        "element": "cryo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000045/face.png",
+            "source": "resources/meta-gs/character/罗莎莉亚/imgs/face.webp",
+            "sha": "8d06b6d4f016ab05828c809bbf6c591153b84b99"
+          },
+          "face-q": {
+            "path": "gs/10000045/face-q.png",
+            "source": "resources/meta-gs/character/罗莎莉亚/imgs/face-q.webp",
+            "sha": "5477eb43607482312ae01efe36426f7273eb68a0"
+          }
+        }
+      },
+      "10000046": {
+        "name": "胡桃",
+        "element": "pyro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000046/face.png",
+            "source": "resources/meta-gs/character/胡桃/imgs/face.webp",
+            "sha": "4b20116db35d8055b0a9f3c70a1ffc88eaa7df50"
+          },
+          "face-q": {
+            "path": "gs/10000046/face-q.png",
+            "source": "resources/meta-gs/character/胡桃/imgs/face-q.webp",
+            "sha": "e140c8cd48f841f509ea17885ead356213ec108c"
+          }
+        }
+      },
+      "10000047": {
+        "name": "枫原万叶",
+        "element": "anemo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000047/face.png",
+            "source": "resources/meta-gs/character/枫原万叶/imgs/face.webp",
+            "sha": "c2990ceb2d9505a8a81d30e2e590a4a572ff76fe"
+          },
+          "face-q": {
+            "path": "gs/10000047/face-q.png",
+            "source": "resources/meta-gs/character/枫原万叶/imgs/face-q.webp",
+            "sha": "bbdb83d7fd8a0ed9605bf85068a4e13de26f8b22"
+          }
+        }
+      },
+      "10000048": {
+        "name": "烟绯",
+        "element": "pyro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000048/face.png",
+            "source": "resources/meta-gs/character/烟绯/imgs/face.webp",
+            "sha": "b6575e233548f678ea3b7db613b130f244e93859"
+          },
+          "face-q": {
+            "path": "gs/10000048/face-q.png",
+            "source": "resources/meta-gs/character/烟绯/imgs/face-q.webp",
+            "sha": "3ada6d29bef2d21fc659165cae1cb98ac0764928"
+          }
+        }
+      },
+      "10000049": {
+        "name": "宵宫",
+        "element": "pyro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000049/face.png",
+            "source": "resources/meta-gs/character/宵宫/imgs/face.webp",
+            "sha": "2ce759202effc9f2fc302fe3073675b091ac625d"
+          },
+          "face-q": {
+            "path": "gs/10000049/face-q.png",
+            "source": "resources/meta-gs/character/宵宫/imgs/face-q.webp",
+            "sha": "bce6cb09069adbd5f9508b99e2b5eb04ca2aca88"
+          }
+        }
+      },
+      "10000050": {
+        "name": "托马",
+        "element": "pyro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000050/face.png",
+            "source": "resources/meta-gs/character/托马/imgs/face.webp",
+            "sha": "4f9e1c21b100db1d83079b57cbe9bdf8ffb5f0e8"
+          },
+          "face-q": {
+            "path": "gs/10000050/face-q.png",
+            "source": "resources/meta-gs/character/托马/imgs/face-q.webp",
+            "sha": "8fa448f33695a0f64d301124f410fc8cc9ddb821"
+          }
+        }
+      },
+      "10000051": {
+        "name": "优菈",
+        "element": "cryo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000051/face.png",
+            "source": "resources/meta-gs/character/优菈/imgs/face.webp",
+            "sha": "15ce463d1b6a41eacc8671ea2c87fe0d089c45d2"
+          },
+          "face-q": {
+            "path": "gs/10000051/face-q.png",
+            "source": "resources/meta-gs/character/优菈/imgs/face-q.webp",
+            "sha": "8ee18b4ca33a340b160af73f21e9666e6e9b2bef"
+          }
+        }
+      },
+      "10000052": {
+        "name": "雷电将军",
+        "element": "electro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000052/face.png",
+            "source": "resources/meta-gs/character/雷电将军/imgs/face.webp",
+            "sha": "13b8e29daf4c4ef0d44cea013fd7234b6b180776"
+          },
+          "face-q": {
+            "path": "gs/10000052/face-q.png",
+            "source": "resources/meta-gs/character/雷电将军/imgs/face-q.webp",
+            "sha": "3104e68d4a5d2d5fc74f748a806c135f89da092a"
+          }
+        }
+      },
+      "10000053": {
+        "name": "早柚",
+        "element": "anemo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000053/face.png",
+            "source": "resources/meta-gs/character/早柚/imgs/face.webp",
+            "sha": "873c6c2d185622fc7e72e90e48b686168e0b046d"
+          },
+          "face-q": {
+            "path": "gs/10000053/face-q.png",
+            "source": "resources/meta-gs/character/早柚/imgs/face-q.webp",
+            "sha": "cfc38a0d6b09f897fd49cbc4b33a4079d7cdf365"
+          }
+        }
+      },
+      "10000054": {
+        "name": "珊瑚宫心海",
+        "element": "hydro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000054/face.png",
+            "source": "resources/meta-gs/character/珊瑚宫心海/imgs/face.webp",
+            "sha": "fa30a412240b98fa90be918fede121be1123de0c"
+          },
+          "face-q": {
+            "path": "gs/10000054/face-q.png",
+            "source": "resources/meta-gs/character/珊瑚宫心海/imgs/face-q.webp",
+            "sha": "b521f419b9c204d0d2c72b2d2d78ba8db6a88b99"
+          }
+        }
+      },
+      "10000055": {
+        "name": "五郎",
+        "element": "geo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000055/face.png",
+            "source": "resources/meta-gs/character/五郎/imgs/face.webp",
+            "sha": "60c8e54f81d25674f9207eac2fa69cdc6b38953e"
+          },
+          "face-q": {
+            "path": "gs/10000055/face-q.png",
+            "source": "resources/meta-gs/character/五郎/imgs/face-q.webp",
+            "sha": "33eedfc9d50fb6e6cdea693f98a55f395d67da11"
+          }
+        }
+      },
+      "10000056": {
+        "name": "九条裟罗",
+        "element": "electro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000056/face.png",
+            "source": "resources/meta-gs/character/九条裟罗/imgs/face.webp",
+            "sha": "78e746e49ce92d4bb3fc3f379db1bad618c0c6c4"
+          },
+          "face-q": {
+            "path": "gs/10000056/face-q.png",
+            "source": "resources/meta-gs/character/九条裟罗/imgs/face-q.webp",
+            "sha": "d1cdc2aed3201b2ca029d27472e0f3e6a7bede54"
+          }
+        }
+      },
+      "10000057": {
+        "name": "荒泷一斗",
+        "element": "geo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000057/face.png",
+            "source": "resources/meta-gs/character/荒泷一斗/imgs/face.webp",
+            "sha": "7572f55af415db891fe66c042d09583e79bf9761"
+          },
+          "face-q": {
+            "path": "gs/10000057/face-q.png",
+            "source": "resources/meta-gs/character/荒泷一斗/imgs/face-q.webp",
+            "sha": "27e535db0a7c16139c90e965f6cd1c5039fd1a72"
+          }
+        }
+      },
+      "10000058": {
+        "name": "八重神子",
+        "element": "electro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000058/face.png",
+            "source": "resources/meta-gs/character/八重神子/imgs/face.webp",
+            "sha": "756c83e61a1f5165935a9d68fce5a6575ad403bb"
+          },
+          "face-q": {
+            "path": "gs/10000058/face-q.png",
+            "source": "resources/meta-gs/character/八重神子/imgs/face-q.webp",
+            "sha": "280d9904de983ee088acdc35ac2b733544fcb866"
+          }
+        }
+      },
+      "10000059": {
+        "name": "鹿野院平藏",
+        "element": "anemo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000059/face.png",
+            "source": "resources/meta-gs/character/鹿野院平藏/imgs/face.webp",
+            "sha": "4a004cabf703d7c6a8f1f0ebd1ed0050c8891e74"
+          },
+          "face-q": {
+            "path": "gs/10000059/face-q.png",
+            "source": "resources/meta-gs/character/鹿野院平藏/imgs/face-q.webp",
+            "sha": "282ed0a97221385a77d10e821d3b50331ef24846"
+          }
+        }
+      },
+      "10000060": {
+        "name": "夜兰",
+        "element": "hydro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000060/face.png",
+            "source": "resources/meta-gs/character/夜兰/imgs/face.webp",
+            "sha": "be8d8cb7ef916537ff632632445371a2123a9df6"
+          },
+          "face-q": {
+            "path": "gs/10000060/face-q.png",
+            "source": "resources/meta-gs/character/夜兰/imgs/face-q.webp",
+            "sha": "9174f9001e6df67a3e74cae10a0a7e3a2243a2e8"
+          }
+        }
+      },
+      "10000061": {
+        "name": "绮良良",
+        "element": "dendro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000061/face.png",
+            "source": "resources/meta-gs/character/绮良良/imgs/face.webp",
+            "sha": "edaae451e9ab4993e212ee3c9c63faaa26768075"
+          },
+          "face-q": {
+            "path": "gs/10000061/face-q.png",
+            "source": "resources/meta-gs/character/绮良良/imgs/face-q.webp",
+            "sha": "43cd030fe537352b0766e9dec09adf650ef2df11"
+          }
+        }
+      },
+      "10000062": {
+        "name": "埃洛伊",
+        "element": "cryo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000062/face.png",
+            "source": "resources/meta-gs/character/埃洛伊/imgs/face.webp",
+            "sha": "48c82bc04a2c154791eba97d4ee4220969ca05bc"
+          },
+          "face-q": {
+            "path": "gs/10000062/face-q.png",
+            "source": "resources/meta-gs/character/埃洛伊/imgs/face-q.webp",
+            "sha": "d9adf52fe39b0ecbe8aa45927c8a789fac550f6c"
+          }
+        }
+      },
+      "10000063": {
+        "name": "申鹤",
+        "element": "cryo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000063/face.png",
+            "source": "resources/meta-gs/character/申鹤/imgs/face.webp",
+            "sha": "ab2ba8297e349c3ff6073eb7cd6ceb3effadba32"
+          },
+          "face-q": {
+            "path": "gs/10000063/face-q.png",
+            "source": "resources/meta-gs/character/申鹤/imgs/face-q.webp",
+            "sha": "2d984dfbb23dc3ef36d68e2b5f954687a0a38c40"
+          }
+        }
+      },
+      "10000064": {
+        "name": "云堇",
+        "element": "geo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000064/face.png",
+            "source": "resources/meta-gs/character/云堇/imgs/face.webp",
+            "sha": "d7126e067856bc6ab37ac1de807d7796f0faa12f"
+          },
+          "face-q": {
+            "path": "gs/10000064/face-q.png",
+            "source": "resources/meta-gs/character/云堇/imgs/face-q.webp",
+            "sha": "835a4512b0c02bb6e5274005226ac92f6a77b2ac"
+          }
+        }
+      },
+      "10000065": {
+        "name": "久岐忍",
+        "element": "electro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000065/face.png",
+            "source": "resources/meta-gs/character/久岐忍/imgs/face.webp",
+            "sha": "c7797fb28d5ddbf32be7570e3ab6ad75b5a8d91d"
+          },
+          "face-q": {
+            "path": "gs/10000065/face-q.png",
+            "source": "resources/meta-gs/character/久岐忍/imgs/face-q.webp",
+            "sha": "4d4053da5a31fab1397eff8523dd30026775bf7b"
+          }
+        }
+      },
+      "10000066": {
+        "name": "神里绫人",
+        "element": "hydro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000066/face.png",
+            "source": "resources/meta-gs/character/神里绫人/imgs/face.webp",
+            "sha": "8d026eebbdef13d1c7b6eb8601dc23a30569ef82"
+          },
+          "face-q": {
+            "path": "gs/10000066/face-q.png",
+            "source": "resources/meta-gs/character/神里绫人/imgs/face-q.webp",
+            "sha": "a2628437e40e6262c8959b1624e50f5c5354018d"
+          }
+        }
+      },
+      "10000067": {
+        "name": "柯莱",
+        "element": "dendro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000067/face.png",
+            "source": "resources/meta-gs/character/柯莱/imgs/face.webp",
+            "sha": "d5f6084e660873c4c2ddc1aabb0198a308e3081c"
+          },
+          "face-q": {
+            "path": "gs/10000067/face-q.png",
+            "source": "resources/meta-gs/character/柯莱/imgs/face-q.webp",
+            "sha": "a57f2b5248c09aeda718dbc9b0670dd6bad4e85d"
+          }
+        }
+      },
+      "10000068": {
+        "name": "多莉",
+        "element": "electro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000068/face.png",
+            "source": "resources/meta-gs/character/多莉/imgs/face.webp",
+            "sha": "051db5bc8b6c7d2223ed32588dbd6921b5eee3dd"
+          },
+          "face-q": {
+            "path": "gs/10000068/face-q.png",
+            "source": "resources/meta-gs/character/多莉/imgs/face-q.webp",
+            "sha": "6e007cbb7f36f85a22c00c736bd5b359c0da8d3d"
+          }
+        }
+      },
+      "10000069": {
+        "name": "提纳里",
+        "element": "dendro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000069/face.png",
+            "source": "resources/meta-gs/character/提纳里/imgs/face.webp",
+            "sha": "ce9de5ecf137247c616ebed1ec3dd9499f3fc839"
+          },
+          "face-q": {
+            "path": "gs/10000069/face-q.png",
+            "source": "resources/meta-gs/character/提纳里/imgs/face-q.webp",
+            "sha": "c71f742a8fa662f50b9ace310309c61bd33a8d59"
+          }
+        }
+      },
+      "10000070": {
+        "name": "妮露",
+        "element": "hydro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000070/face.png",
+            "source": "resources/meta-gs/character/妮露/imgs/face.webp",
+            "sha": "a985224ecb4db156dc50c36f5de9100b9f725a9d"
+          },
+          "face-q": {
+            "path": "gs/10000070/face-q.png",
+            "source": "resources/meta-gs/character/妮露/imgs/face-q.webp",
+            "sha": "6b25a079bcd755c36b53fe71384fb7a60307bc81"
+          }
+        }
+      },
+      "10000071": {
+        "name": "赛诺",
+        "element": "electro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000071/face.png",
+            "source": "resources/meta-gs/character/赛诺/imgs/face.webp",
+            "sha": "f8d4f8b37bc05adc9eb8943aa43b8bf72c398722"
+          },
+          "face-q": {
+            "path": "gs/10000071/face-q.png",
+            "source": "resources/meta-gs/character/赛诺/imgs/face-q.webp",
+            "sha": "fc3b692cbf2a001872503be6bb1cc627dff30e74"
+          }
+        }
+      },
+      "10000072": {
+        "name": "坎蒂丝",
+        "element": "hydro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000072/face.png",
+            "source": "resources/meta-gs/character/坎蒂丝/imgs/face.webp",
+            "sha": "223d4d2dc54e8fabd365cd7fea92460e70996d1e"
+          },
+          "face-q": {
+            "path": "gs/10000072/face-q.png",
+            "source": "resources/meta-gs/character/坎蒂丝/imgs/face-q.webp",
+            "sha": "7739d4e9f521431da1f2f77ad6d1ba6a5217ba87"
+          }
+        }
+      },
+      "10000073": {
+        "name": "纳西妲",
+        "element": "dendro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000073/face.png",
+            "source": "resources/meta-gs/character/纳西妲/imgs/face.webp",
+            "sha": "a3430b16257c0a452bd021f22190776592b781ac"
+          },
+          "face-q": {
+            "path": "gs/10000073/face-q.png",
+            "source": "resources/meta-gs/character/纳西妲/imgs/face-q.webp",
+            "sha": "1c9e24eaea89bfcaf086a5d80264a0d1085b97a7"
+          }
+        }
+      },
+      "10000074": {
+        "name": "莱依拉",
+        "element": "cryo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000074/face.png",
+            "source": "resources/meta-gs/character/莱依拉/imgs/face.webp",
+            "sha": "1561db1b3834116c77290291b1bb13f4f871f86d"
+          },
+          "face-q": {
+            "path": "gs/10000074/face-q.png",
+            "source": "resources/meta-gs/character/莱依拉/imgs/face-q.webp",
+            "sha": "4700ff5a8ea958d9cd9282e1a289e4813f6c2550"
+          }
+        }
+      },
+      "10000075": {
+        "name": "流浪者",
+        "element": "anemo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000075/face.png",
+            "source": "resources/meta-gs/character/流浪者/imgs/face.webp",
+            "sha": "7770674d8cb85c9959a5d687f2c2e6b6a10ccf91"
+          },
+          "face-q": {
+            "path": "gs/10000075/face-q.png",
+            "source": "resources/meta-gs/character/流浪者/imgs/face-q.webp",
+            "sha": "dd5684d79220be7dba7f5193dbfafe70e2d1b585"
+          }
+        }
+      },
+      "10000076": {
+        "name": "珐露珊",
+        "element": "anemo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000076/face.png",
+            "source": "resources/meta-gs/character/珐露珊/imgs/face.webp",
+            "sha": "baca9abad8d237257ca13ba97bd211dbceb9769d"
+          },
+          "face-q": {
+            "path": "gs/10000076/face-q.png",
+            "source": "resources/meta-gs/character/珐露珊/imgs/face-q.webp",
+            "sha": "12817d96f134076872ae33e8bde2274b2c7cc9a5"
+          }
+        }
+      },
+      "10000077": {
+        "name": "瑶瑶",
+        "element": "dendro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000077/face.png",
+            "source": "resources/meta-gs/character/瑶瑶/imgs/face.webp",
+            "sha": "11760e193876e9ccd1343aa4694d9cd827c6a3c9"
+          },
+          "face-q": {
+            "path": "gs/10000077/face-q.png",
+            "source": "resources/meta-gs/character/瑶瑶/imgs/face-q.webp",
+            "sha": "f028328b8d6353c228c5eef041696c16378fa446"
+          }
+        }
+      },
+      "10000078": {
+        "name": "艾尔海森",
+        "element": "dendro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000078/face.png",
+            "source": "resources/meta-gs/character/艾尔海森/imgs/face.webp",
+            "sha": "be1a7422934ff42494934cffd84267b116bef41e"
+          },
+          "face-q": {
+            "path": "gs/10000078/face-q.png",
+            "source": "resources/meta-gs/character/艾尔海森/imgs/face-q.webp",
+            "sha": "b7ef67475f2334ab14b1e31da5120b698b30de35"
+          }
+        }
+      },
+      "10000079": {
+        "name": "迪希雅",
+        "element": "pyro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000079/face.png",
+            "source": "resources/meta-gs/character/迪希雅/imgs/face.webp",
+            "sha": "54a78d3a325ef8084c040c253427a01c60c0a23b"
+          },
+          "face-q": {
+            "path": "gs/10000079/face-q.png",
+            "source": "resources/meta-gs/character/迪希雅/imgs/face-q.webp",
+            "sha": "3a3a7cd5834c6464a0ce5c5cf1a6f3cbe4d1ffbd"
+          }
+        }
+      },
+      "10000080": {
+        "name": "米卡",
+        "element": "cryo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000080/face.png",
+            "source": "resources/meta-gs/character/米卡/imgs/face.webp",
+            "sha": "fff9fd82ccabde0dfc43e9f4ccfad6594f049948"
+          },
+          "face-q": {
+            "path": "gs/10000080/face-q.png",
+            "source": "resources/meta-gs/character/米卡/imgs/face-q.webp",
+            "sha": "3e44b8feb9b814e3969af84f8c24501b380faef6"
+          }
+        }
+      },
+      "10000081": {
+        "name": "卡维",
+        "element": "dendro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000081/face.png",
+            "source": "resources/meta-gs/character/卡维/imgs/face.webp",
+            "sha": "8b16c21a121900f462306b2fb160f46180e3785f"
+          },
+          "face-q": {
+            "path": "gs/10000081/face-q.png",
+            "source": "resources/meta-gs/character/卡维/imgs/face-q.webp",
+            "sha": "afaa429872703c37b6cadef1404d2d4e1beb7bf5"
+          }
+        }
+      },
+      "10000082": {
+        "name": "白术",
+        "element": "dendro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000082/face.png",
+            "source": "resources/meta-gs/character/白术/imgs/face.webp",
+            "sha": "ca6b1082c7010f9e9720bac7ce7ed03753c7913e"
+          },
+          "face-q": {
+            "path": "gs/10000082/face-q.png",
+            "source": "resources/meta-gs/character/白术/imgs/face-q.webp",
+            "sha": "4a89f1bad57c3d556ddbc93650c105a3e3158e39"
+          }
+        }
+      },
+      "10000083": {
+        "name": "琳妮特",
+        "element": "anemo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000083/face.png",
+            "source": "resources/meta-gs/character/琳妮特/imgs/face.webp",
+            "sha": "9a117e51eb36e5f674c542b39fb11e7e48bc88ee"
+          },
+          "face-q": {
+            "path": "gs/10000083/face-q.png",
+            "source": "resources/meta-gs/character/琳妮特/imgs/face-q.webp",
+            "sha": "4805413afd769bfac5b7e607f966ce7e2eb44179"
+          }
+        }
+      },
+      "10000084": {
+        "name": "林尼",
+        "element": "pyro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000084/face.png",
+            "source": "resources/meta-gs/character/林尼/imgs/face.webp",
+            "sha": "8bd253c1db267fad76f7b7f00ab196af50479e9a"
+          },
+          "face-q": {
+            "path": "gs/10000084/face-q.png",
+            "source": "resources/meta-gs/character/林尼/imgs/face-q.webp",
+            "sha": "ea76844fb3a21858a411547d3fb34f99ba18c5fb"
+          }
+        }
+      },
+      "10000085": {
+        "name": "菲米尼",
+        "element": "cryo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000085/face.png",
+            "source": "resources/meta-gs/character/菲米尼/imgs/face.webp",
+            "sha": "f53751b65a587540500ba57cf798fc703ee96fa5"
+          },
+          "face-q": {
+            "path": "gs/10000085/face-q.png",
+            "source": "resources/meta-gs/character/菲米尼/imgs/face-q.webp",
+            "sha": "3aee5fae565fbf1feaa286d902db1a9548f8bc54"
+          }
+        }
+      },
+      "10000086": {
+        "name": "莱欧斯利",
+        "element": "cryo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000086/face.png",
+            "source": "resources/meta-gs/character/莱欧斯利/imgs/face.webp",
+            "sha": "bf2e0069bd163d5972be75a40b9b47eed49f2d67"
+          },
+          "face-q": {
+            "path": "gs/10000086/face-q.png",
+            "source": "resources/meta-gs/character/莱欧斯利/imgs/face-q.webp",
+            "sha": "9a97c2459af52199128c1f2525c23eaafe21dafb"
+          }
+        }
+      },
+      "10000087": {
+        "name": "那维莱特",
+        "element": "hydro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000087/face.png",
+            "source": "resources/meta-gs/character/那维莱特/imgs/face.webp",
+            "sha": "f5b1b628e862f464726244ab97effde3be6ced63"
+          },
+          "face-q": {
+            "path": "gs/10000087/face-q.png",
+            "source": "resources/meta-gs/character/那维莱特/imgs/face-q.webp",
+            "sha": "2406f91e7e24ce30ade2870c51e7ee7359ae5d55"
+          }
+        }
+      },
+      "10000088": {
+        "name": "夏洛蒂",
+        "element": "cryo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000088/face.png",
+            "source": "resources/meta-gs/character/夏洛蒂/imgs/face.webp",
+            "sha": "bf30c28734c7348744ab2accd46a4352b90dd7c7"
+          },
+          "face-q": {
+            "path": "gs/10000088/face-q.png",
+            "source": "resources/meta-gs/character/夏洛蒂/imgs/face-q.webp",
+            "sha": "1c2256b97c128a3ebf4fdedb5de43268ee214cd3"
+          }
+        }
+      },
+      "10000089": {
+        "name": "芙宁娜",
+        "element": "hydro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000089/face.png",
+            "source": "resources/meta-gs/character/芙宁娜/imgs/face.webp",
+            "sha": "24f62ee4498b5ca30df2242cebe44b59c9d47024"
+          },
+          "face-q": {
+            "path": "gs/10000089/face-q.png",
+            "source": "resources/meta-gs/character/芙宁娜/imgs/face-q.webp",
+            "sha": "fe803a8f27d5a4b7029d43c5a0d2a43c2fa5f189"
+          }
+        }
+      },
+      "10000090": {
+        "name": "夏沃蕾",
+        "element": "pyro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000090/face.png",
+            "source": "resources/meta-gs/character/夏沃蕾/imgs/face.webp",
+            "sha": "1b9090154c3810fc1b885f802ae614571145ec5f"
+          },
+          "face-q": {
+            "path": "gs/10000090/face-q.png",
+            "source": "resources/meta-gs/character/夏沃蕾/imgs/face-q.webp",
+            "sha": "5d299ede7b0a7e6239b8d1a196aee37902e427e5"
+          }
+        }
+      },
+      "10000091": {
+        "name": "娜维娅",
+        "element": "geo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000091/face.png",
+            "source": "resources/meta-gs/character/娜维娅/imgs/face.webp",
+            "sha": "2c71fd89020310d35b0a3811112f7ba437341fe7"
+          },
+          "face-q": {
+            "path": "gs/10000091/face-q.png",
+            "source": "resources/meta-gs/character/娜维娅/imgs/face-q.webp",
+            "sha": "6ed8ab1f0acea407afa1c06532f57bd543bb7788"
+          }
+        }
+      },
+      "10000092": {
+        "name": "嘉明",
+        "element": "pyro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000092/face.png",
+            "source": "resources/meta-gs/character/嘉明/imgs/face.webp",
+            "sha": "e657ad226ba3f1a937f8165ca24d91345aa3b407"
+          },
+          "face-q": {
+            "path": "gs/10000092/face-q.png",
+            "source": "resources/meta-gs/character/嘉明/imgs/face-q.webp",
+            "sha": "615b20f7580a6725a11e24ddf1c0dd32434e942c"
+          }
+        }
+      },
+      "10000093": {
+        "name": "闲云",
+        "element": "anemo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000093/face.png",
+            "source": "resources/meta-gs/character/闲云/imgs/face.webp",
+            "sha": "96d8f5783128af96ee8618581612aaca5a03c3a0"
+          },
+          "face-q": {
+            "path": "gs/10000093/face-q.png",
+            "source": "resources/meta-gs/character/闲云/imgs/face-q.webp",
+            "sha": "cd08519ffa728862a47e49aeaf98f418eb084223"
+          }
+        }
+      },
+      "10000094": {
+        "name": "千织",
+        "element": "geo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000094/face.png",
+            "source": "resources/meta-gs/character/千织/imgs/face.webp",
+            "sha": "245e02872794262505105da139c5a634b3cc8ddd"
+          },
+          "face-q": {
+            "path": "gs/10000094/face-q.png",
+            "source": "resources/meta-gs/character/千织/imgs/face-q.webp",
+            "sha": "af7297dbd09732c2ccce07c61ac848ba08a0c773"
+          }
+        }
+      },
+      "10000095": {
+        "name": "希格雯",
+        "element": "hydro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000095/face.png",
+            "source": "resources/meta-gs/character/希格雯/imgs/face.webp",
+            "sha": "37e18a0a47c36c41a0dcf4612362a6266302f760"
+          },
+          "face-q": {
+            "path": "gs/10000095/face-q.png",
+            "source": "resources/meta-gs/character/希格雯/imgs/face-q.webp",
+            "sha": "b7a7d08864b6638aead08ebe43a0485d4ef6250c"
+          }
+        }
+      },
+      "10000096": {
+        "name": "阿蕾奇诺",
+        "element": "pyro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000096/face.png",
+            "source": "resources/meta-gs/character/阿蕾奇诺/imgs/face.webp",
+            "sha": "1e74641193604a839725d0743368362e82d4654e"
+          },
+          "face-q": {
+            "path": "gs/10000096/face-q.png",
+            "source": "resources/meta-gs/character/阿蕾奇诺/imgs/face-q.webp",
+            "sha": "0bb80143b8bbf8f519e97c5802c6115b5a937624"
+          }
+        }
+      },
+      "10000097": {
+        "name": "赛索斯",
+        "element": "electro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000097/face.png",
+            "source": "resources/meta-gs/character/赛索斯/imgs/face.webp",
+            "sha": "9a2515da1ed0f3486bf7aa2ce633af1f7638a5df"
+          }
+        }
+      },
+      "10000098": {
+        "name": "克洛琳德",
+        "element": "electro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000098/face.png",
+            "source": "resources/meta-gs/character/克洛琳德/imgs/face.webp",
+            "sha": "b74c53eefd6c86feed3111a75fad1df29a098d14"
+          }
+        }
+      },
+      "10000099": {
+        "name": "艾梅莉埃",
+        "element": "dendro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000099/face.png",
+            "source": "resources/meta-gs/character/艾梅莉埃/imgs/face.webp",
+            "sha": "f24d5e0faeed1ee23fd1e3aae5aa02a85a261ebd"
+          }
+        }
+      },
+      "10000100": {
+        "name": "卡齐娜",
+        "element": "geo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000100/face.png",
+            "source": "resources/meta-gs/character/卡齐娜/imgs/face.webp",
+            "sha": "6648da09a40d3a3c0e8b631c34f5436803216610"
+          }
+        }
+      },
+      "10000101": {
+        "name": "基尼奇",
+        "element": "dendro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000101/face.png",
+            "source": "resources/meta-gs/character/基尼奇/imgs/face.webp",
+            "sha": "79f8014ff637aef4a6e08d15b5a37e1c2c4f0b80"
+          }
+        }
+      },
+      "10000102": {
+        "name": "玛拉妮",
+        "element": "hydro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000102/face.png",
+            "source": "resources/meta-gs/character/玛拉妮/imgs/face.webp",
+            "sha": "330c6c9df0efcebd0c6df9c992c2f03f7267ca4b"
+          }
+        }
+      },
+      "10000103": {
+        "name": "希诺宁",
+        "element": "geo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000103/face.png",
+            "source": "resources/meta-gs/character/希诺宁/imgs/face.webp",
+            "sha": "3869b15822bc27c2fd0f6a3a4d401b5e742bba81"
+          }
+        }
+      },
+      "10000104": {
+        "name": "恰斯卡",
+        "element": "anemo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000104/face.png",
+            "source": "resources/meta-gs/character/恰斯卡/imgs/face.webp",
+            "sha": "04b254efd446d6a4b70b5b6465fc9f7a3b9f0435"
+          }
+        }
+      },
+      "10000105": {
+        "name": "欧洛伦",
+        "element": "electro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000105/face.png",
+            "source": "resources/meta-gs/character/欧洛伦/imgs/face.webp",
+            "sha": "a67e5a518a164b1d8909a3fd18a45a4ba7684359"
+          }
+        }
+      },
+      "10000106": {
+        "name": "玛薇卡",
+        "element": "pyro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000106/face.png",
+            "source": "resources/meta-gs/character/玛薇卡/imgs/face.webp",
+            "sha": "00ebbf0d2701148616444410c586007d9a8e904e"
+          }
+        }
+      },
+      "10000107": {
+        "name": "茜特菈莉",
+        "element": "cryo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000107/face.png",
+            "source": "resources/meta-gs/character/茜特菈莉/imgs/face.webp",
+            "sha": "a22c69bdd4e9799db90bc02774e1d726c26f2cac"
+          }
+        }
+      },
+      "10000108": {
+        "name": "蓝砚",
+        "element": "anemo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000108/face.png",
+            "source": "resources/meta-gs/character/蓝砚/imgs/face.webp",
+            "sha": "ef0c863015dc2ed8a46d6423364f03ee054e80c6"
+          }
+        }
+      },
+      "10000109": {
+        "name": "梦见月瑞希",
+        "element": "anemo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000109/face.png",
+            "source": "resources/meta-gs/character/梦见月瑞希/imgs/face.webp",
+            "sha": "b2c2b3e12f270162809b3e3cbd021d1baed08c90"
+          }
+        }
+      },
+      "10000110": {
+        "name": "伊安珊",
+        "element": "electro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000110/face.png",
+            "source": "resources/meta-gs/character/伊安珊/imgs/face.webp",
+            "sha": "14e2a583baca46e15334d39d26b8c471ff6adc70"
+          }
+        }
+      },
+      "10000111": {
+        "name": "瓦雷莎",
+        "element": "electro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000111/face.png",
+            "source": "resources/meta-gs/character/瓦雷莎/imgs/face.webp",
+            "sha": "78388d2918184d88ef04dd44f89f8247dacd5aeb"
+          }
+        }
+      },
+      "10000112": {
+        "name": "爱可菲",
+        "element": "cryo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000112/face.png",
+            "source": "resources/meta-gs/character/爱可菲/imgs/face.webp",
+            "sha": "55c212db7ee26be88cf8a344c341e37022e8a000"
+          }
+        }
+      },
+      "10000113": {
+        "name": "伊法",
+        "element": "anemo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000113/face.png",
+            "source": "resources/meta-gs/character/伊法/imgs/face.webp",
+            "sha": "3dbb5e6a5d4ef4947bff23b74a5aaf1ae50ff65b"
+          }
+        }
+      },
+      "10000114": {
+        "name": "丝柯克",
+        "element": "cryo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000114/face.png",
+            "source": "resources/meta-gs/character/丝柯克/imgs/face.webp",
+            "sha": "5cc885b457516d270e861de7a146564f658eb8a8"
+          }
+        }
+      },
+      "10000115": {
+        "name": "塔利雅",
+        "element": "hydro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000115/face.png",
+            "source": "resources/meta-gs/character/塔利雅/imgs/face.webp",
+            "sha": "6a24436f45e6acf958321773f67933db7d06b8b0"
+          }
+        }
+      },
+      "10000116": {
+        "name": "伊涅芙",
+        "element": "electro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000116/face.png",
+            "source": "resources/meta-gs/character/伊涅芙/imgs/face.webp",
+            "sha": "4d5a94c6a2d925a9a517dc8685858d1c78c3deda"
+          }
+        }
+      },
+      "10000117": {
+        "name": "奇偶·男性",
+        "element": "pyro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000117/face.png",
+            "source": "resources/meta-gs/character/奇偶·男性/imgs/face.webp",
+            "sha": "da6f96ed25b6407ff41a6c87e86909d486fdae4b"
+          }
+        }
+      },
+      "10000118": {
+        "name": "奇偶·女性",
+        "element": "pyro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000118/face.png",
+            "source": "resources/meta-gs/character/奇偶·女性/imgs/face.webp",
+            "sha": "3c2ab7f5a8ba3fa4520c51670a82f39e36632e33"
+          }
+        }
+      },
+      "10000119": {
+        "name": "菈乌玛",
+        "element": "dendro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000119/face.png",
+            "source": "resources/meta-gs/character/菈乌玛/imgs/face.webp",
+            "sha": "e17f587b12761e1c319456f0719b42293ab65af0"
+          }
+        }
+      },
+      "10000120": {
+        "name": "菲林斯",
+        "element": "electro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000120/face.png",
+            "source": "resources/meta-gs/character/菲林斯/imgs/face.webp",
+            "sha": "ec7bfc130572a7a7a34a8bab8ebf6060b588c335"
+          }
+        }
+      },
+      "10000121": {
+        "name": "爱诺",
+        "element": "hydro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000121/face.png",
+            "source": "resources/meta-gs/character/爱诺/imgs/face.webp",
+            "sha": "cd825fc7d459769de73f59108349246d054d0437"
+          }
+        }
+      },
+      "10000122": {
+        "name": "奈芙尔",
+        "element": "dendro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000122/face.png",
+            "source": "resources/meta-gs/character/奈芙尔/imgs/face.webp",
+            "sha": "feeb242a1d900c03a45d90eb41d157155921e3d3"
+          }
+        }
+      },
+      "10000123": {
+        "name": "杜林",
+        "element": "pyro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000123/face.png",
+            "source": "resources/meta-gs/character/杜林/imgs/face.webp",
+            "sha": "3ad067665e302bd7a9a04f2802b95441dee4461b"
+          }
+        }
+      },
+      "10000124": {
+        "name": "雅珂达",
+        "element": "anemo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000124/face.png",
+            "source": "resources/meta-gs/character/雅珂达/imgs/face.webp",
+            "sha": "746b0c5a677fedd6fcc9db4db88a60c4281d073a"
+          }
+        }
+      },
+      "10000125": {
+        "name": "哥伦比娅",
+        "element": "hydro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000125/face.png",
+            "source": "resources/meta-gs/character/哥伦比娅/imgs/face.webp",
+            "sha": "6ea6a465199cba8fbb37574577f969d4eafefccd"
+          }
+        }
+      },
+      "10000126": {
+        "name": "兹白",
+        "element": "geo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000126/face.png",
+            "source": "resources/meta-gs/character/兹白/imgs/face.webp",
+            "sha": "f6e94e4998759aa620ff54782f9304ea1d553622"
+          }
+        }
+      },
+      "10000127": {
+        "name": "叶洛亚",
+        "element": "geo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000127/face.png",
+            "source": "resources/meta-gs/character/叶洛亚/imgs/face.webp",
+            "sha": "b4df0ef706e95593e273b555d6dc68f7bce9bd12"
+          }
+        }
+      },
+      "10000128": {
+        "name": "法尔伽",
+        "element": "anemo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000128/face.png",
+            "source": "resources/meta-gs/character/法尔伽/imgs/face.webp",
+            "sha": "75f73083047db3131d69a7ec398b1209cc44ec2e"
+          }
+        }
+      },
+      "10000129": {
+        "name": "洛恩",
+        "element": "cryo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000129/face.png",
+            "source": "resources/meta-gs/character/洛恩/imgs/face.webp",
+            "sha": "8f461144c02d52608eb6a9f9cbe32d7f09473905"
+          }
+        }
+      },
+      "10000130": {
+        "name": "莉奈娅",
+        "element": "geo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000130/face.png",
+            "source": "resources/meta-gs/character/莉奈娅/imgs/face.webp",
+            "sha": "75a4eabd780ae4c1d2d75de2df0b10c6121d0c9b"
+          }
+        }
+      },
+      "10000131": {
+        "name": "尼可",
+        "element": "pyro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000131/face.png",
+            "source": "resources/meta-gs/character/尼可/imgs/face.webp",
+            "sha": "9f24349b2412eb40f09eb610bf3932e49b620367"
+          }
+        }
+      },
+      "10000132": {
+        "name": "布伦妮",
+        "element": "anemo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000132/face.png",
+            "source": "resources/meta-gs/character/布伦妮/imgs/face.webp",
+            "sha": "2d19e50c93e12acb0806c0eee60e28609f5a2b79"
+          }
+        }
+      },
+      "10000133": {
+        "name": "桑多涅",
+        "element": "cryo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000133/face.png",
+            "source": "resources/meta-gs/character/桑多涅/imgs/face.webp",
+            "sha": "a2889c96147cea8e3c3884985d0b7bff30a86415"
+          }
+        }
+      },
+      "10000136": {
+        "name": "米提亚",
+        "element": "electro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000136/face.png",
+            "source": "resources/meta-gs/character/米提亚/imgs/face.webp",
+            "sha": "1e5d8a2e8c1e0067834cb21058f37f3d6887882c"
+          }
+        }
+      },
+      "10000137": {
+        "name": "瓦列里",
+        "element": "electro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000137/face.png",
+            "source": "resources/meta-gs/character/瓦列里/imgs/face.webp",
+            "sha": "5d8363307d0f74c523e54dcef4a5bc711202ddd9"
+          }
+        }
+      },
+      "10000140": {
+        "name": "沃雅妮莎",
+        "element": "hydro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000140/face.png",
+            "source": "resources/meta-gs/character/沃雅妮莎/imgs/face.webp",
+            "sha": "cc6ef30bcbf237049d4d158b415368110764a841"
+          }
+        }
+      },
+      "10000143": {
+        "name": "薇斯纳",
+        "element": "anemo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000143/face.png",
+            "source": "resources/meta-gs/character/薇斯纳/imgs/face.webp",
+            "sha": "64b1ee5ae072d2fb492ad00b17bc32241807ac48"
+          }
+        }
+      },
+      "10000147": {
+        "name": "达妮卡",
+        "element": "electro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000147/face.png",
+            "source": "resources/meta-gs/character/达妮卡/imgs/face.webp",
+            "sha": "f6f1b2a79a790152eac1e40d2e3b81aea6c5a8e2"
+          }
+        }
+      },
+      "10000148": {
+        "name": "阿罗夏",
+        "element": "electro",
+        "portraits": {
+          "face": {
+            "path": "gs/10000148/face.png",
+            "source": "resources/meta-gs/character/阿罗夏/imgs/face.webp",
+            "sha": "d59904a0797ef1d573b0e07b06f3a573e33a88f5"
+          }
+        }
+      },
+      "10000149": {
+        "name": "安娜丝塔夏",
+        "element": "cryo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000149/face.png",
+            "source": "resources/meta-gs/character/安娜丝塔夏/imgs/face.webp",
+            "sha": "263117ff6c2bc3a285a016fa92178204e1ac8ad4"
+          }
+        }
+      },
+      "10000150": {
+        "name": "奥黛塔",
+        "element": "cryo",
+        "portraits": {
+          "face": {
+            "path": "gs/10000150/face.png",
+            "source": "resources/meta-gs/character/奥黛塔/imgs/face.webp",
+            "sha": "89593330e2f5145955b8046a169548abecffd32c"
+          }
+        }
+      },
+      "20000000": {
+        "name": "旅行者",
+        "element": "multi",
+        "portraits": {
+          "face": {
+            "path": "gs/20000000/face.png",
+            "source": "resources/meta-gs/character/旅行者/imgs/face.webp",
+            "sha": "08ccfcedcbdac23365773b0c064908a73615a71f"
+          }
+        }
+      }
+    },
+    "sr": {
+      "1001": {
+        "name": "三月七",
+        "element": "冰",
+        "portraits": {
+          "face": {
+            "path": "sr/1001/face.png",
+            "source": "resources/meta-sr/character/三月七/imgs/face.webp",
+            "sha": "1051b71a670ab94ed3842c3991cb9d4927f03cd0"
+          }
+        }
+      },
+      "1002": {
+        "name": "丹恒",
+        "element": "风",
+        "portraits": {
+          "face": {
+            "path": "sr/1002/face.png",
+            "source": "resources/meta-sr/character/丹恒/imgs/face.webp",
+            "sha": "bfa7462f97faf75e2ac0f301be8a50c497084152"
+          }
+        }
+      },
+      "1003": {
+        "name": "姬子",
+        "element": "火",
+        "portraits": {
+          "face": {
+            "path": "sr/1003/face.png",
+            "source": "resources/meta-sr/character/姬子/imgs/face.webp",
+            "sha": "8714b6e87e21e4c8f162c8cb7bef2763a7b37735"
+          }
+        }
+      },
+      "1004": {
+        "name": "瓦尔特",
+        "element": "虚数",
+        "portraits": {
+          "face": {
+            "path": "sr/1004/face.png",
+            "source": "resources/meta-sr/character/瓦尔特/imgs/face.webp",
+            "sha": "d808290b992a379fb432d31dc21568291bbc664a"
+          }
+        }
+      },
+      "1005": {
+        "name": "卡芙卡",
+        "element": "雷",
+        "portraits": {
+          "face": {
+            "path": "sr/1005/face.png",
+            "source": "resources/meta-sr/character/卡芙卡/imgs/face.webp",
+            "sha": "d2a11500f30c893e3e7c7f3263f087a260e6ddfd"
+          }
+        }
+      },
+      "1006": {
+        "name": "银狼",
+        "element": "量子",
+        "portraits": {
+          "face": {
+            "path": "sr/1006/face.png",
+            "source": "resources/meta-sr/character/银狼/imgs/face.webp",
+            "sha": "d355eba6c5c7eed5f389e2a3bab5820656ef46c7"
+          }
+        }
+      },
+      "1008": {
+        "name": "阿兰",
+        "element": "雷",
+        "portraits": {
+          "face": {
+            "path": "sr/1008/face.png",
+            "source": "resources/meta-sr/character/阿兰/imgs/face.webp",
+            "sha": "91fba1ac6d13fb753c0c9c5b219288e6f80d9227"
+          }
+        }
+      },
+      "1009": {
+        "name": "艾丝妲",
+        "element": "火",
+        "portraits": {
+          "face": {
+            "path": "sr/1009/face.png",
+            "source": "resources/meta-sr/character/艾丝妲/imgs/face.webp",
+            "sha": "48aa89d15af85980c01d884e6e8afef3571134be"
+          }
+        }
+      },
+      "1013": {
+        "name": "黑塔",
+        "element": "冰",
+        "portraits": {
+          "face": {
+            "path": "sr/1013/face.png",
+            "source": "resources/meta-sr/character/黑塔/imgs/face.webp",
+            "sha": "7525fd80b17d2985ecd46a9595347fe8226d1e7b"
+          }
+        }
+      },
+      "1014": {
+        "name": "Saber",
+        "element": "风",
+        "portraits": {
+          "face": {
+            "path": "sr/1014/face.png",
+            "source": "resources/meta-sr/character/Saber/imgs/face.webp",
+            "sha": "f7ef654fd799ab0c2ed8fd857df72fd80e22bdbf"
+          }
+        }
+      },
+      "1015": {
+        "name": "Archer",
+        "element": "量子",
+        "portraits": {
+          "face": {
+            "path": "sr/1015/face.png",
+            "source": "resources/meta-sr/character/Archer/imgs/face.webp",
+            "sha": "1f37f6c012064b6efe8556dd07f62b176aaaecf6"
+          }
+        }
+      },
+      "1101": {
+        "name": "布洛妮娅",
+        "element": "风",
+        "portraits": {
+          "face": {
+            "path": "sr/1101/face.png",
+            "source": "resources/meta-sr/character/布洛妮娅/imgs/face.webp",
+            "sha": "9d429cbd0e97341f1b020214b8e50e1ad2b17671"
+          }
+        }
+      },
+      "1102": {
+        "name": "希儿",
+        "element": "量子",
+        "portraits": {
+          "face": {
+            "path": "sr/1102/face.png",
+            "source": "resources/meta-sr/character/希儿/imgs/face.webp",
+            "sha": "8974fb7ab5a0398b109a9db64614e19e87ba1003"
+          }
+        }
+      },
+      "1103": {
+        "name": "希露瓦",
+        "element": "雷",
+        "portraits": {
+          "face": {
+            "path": "sr/1103/face.png",
+            "source": "resources/meta-sr/character/希露瓦/imgs/face.webp",
+            "sha": "cb68835d56643c10ac20dcc2afe4dde6a4c2b0c2"
+          }
+        }
+      },
+      "1104": {
+        "name": "杰帕德",
+        "element": "冰",
+        "portraits": {
+          "face": {
+            "path": "sr/1104/face.png",
+            "source": "resources/meta-sr/character/杰帕德/imgs/face.webp",
+            "sha": "addd1737c4f647e91d48e6154bc7ba8db2e880d0"
+          }
+        }
+      },
+      "1105": {
+        "name": "娜塔莎",
+        "element": "物理",
+        "portraits": {
+          "face": {
+            "path": "sr/1105/face.png",
+            "source": "resources/meta-sr/character/娜塔莎/imgs/face.webp",
+            "sha": "f8549b44172645b5dc04fe0e43f69d76bbcce737"
+          }
+        }
+      },
+      "1106": {
+        "name": "佩拉",
+        "element": "冰",
+        "portraits": {
+          "face": {
+            "path": "sr/1106/face.png",
+            "source": "resources/meta-sr/character/佩拉/imgs/face.webp",
+            "sha": "fab80017f29c1b1c026290822aedf0e851550e04"
+          }
+        }
+      },
+      "1107": {
+        "name": "克拉拉",
+        "element": "物理",
+        "portraits": {
+          "face": {
+            "path": "sr/1107/face.png",
+            "source": "resources/meta-sr/character/克拉拉/imgs/face.webp",
+            "sha": "ec3392a0ccbf602330a03f15025550e1f8dfa47d"
+          }
+        }
+      },
+      "1108": {
+        "name": "桑博",
+        "element": "风",
+        "portraits": {
+          "face": {
+            "path": "sr/1108/face.png",
+            "source": "resources/meta-sr/character/桑博/imgs/face.webp",
+            "sha": "4f1be0ccc4faf9517c12c1adad4ca58c8f2734e2"
+          }
+        }
+      },
+      "1109": {
+        "name": "虎克",
+        "element": "火",
+        "portraits": {
+          "face": {
+            "path": "sr/1109/face.png",
+            "source": "resources/meta-sr/character/虎克/imgs/face.webp",
+            "sha": "2c76699fe026724f380ef6bdcc735dc26b4bb99f"
+          }
+        }
+      },
+      "1110": {
+        "name": "玲可",
+        "element": "量子",
+        "portraits": {
+          "face": {
+            "path": "sr/1110/face.png",
+            "source": "resources/meta-sr/character/玲可/imgs/face.webp",
+            "sha": "2ded03995b5c4f90150226246933ceee55e128de"
+          }
+        }
+      },
+      "1111": {
+        "name": "卢卡",
+        "element": "物理",
+        "portraits": {
+          "face": {
+            "path": "sr/1111/face.png",
+            "source": "resources/meta-sr/character/卢卡/imgs/face.webp",
+            "sha": "a301968e53502725ebbf1ef23f992e10fed87f5e"
+          }
+        }
+      },
+      "1112": {
+        "name": "托帕&账账",
+        "element": "火",
+        "portraits": {
+          "face": {
+            "path": "sr/1112/face.png",
+            "source": "resources/meta-sr/character/托帕&账账/imgs/face.webp",
+            "sha": "4262ac65bc1dd92f87eabdd013d4e8ba41a50c33"
+          }
+        }
+      },
+      "1201": {
+        "name": "青雀",
+        "element": "量子",
+        "portraits": {
+          "face": {
+            "path": "sr/1201/face.png",
+            "source": "resources/meta-sr/character/青雀/imgs/face.webp",
+            "sha": "51b0cebfcb96f99bc89dd672cfc891fae12c2c30"
+          }
+        }
+      },
+      "1202": {
+        "name": "停云",
+        "element": "雷",
+        "portraits": {
+          "face": {
+            "path": "sr/1202/face.png",
+            "source": "resources/meta-sr/character/停云/imgs/face.webp",
+            "sha": "1fa1ecd4e6a645619197f53e9b43ae1c72695761"
+          }
+        }
+      },
+      "1203": {
+        "name": "罗刹",
+        "element": "虚数",
+        "portraits": {
+          "face": {
+            "path": "sr/1203/face.png",
+            "source": "resources/meta-sr/character/罗刹/imgs/face.webp",
+            "sha": "fa9dfd431aba3b106d41c9be070626436e08b03e"
+          }
+        }
+      },
+      "1204": {
+        "name": "景元",
+        "element": "雷",
+        "portraits": {
+          "face": {
+            "path": "sr/1204/face.png",
+            "source": "resources/meta-sr/character/景元/imgs/face.webp",
+            "sha": "4a05758297fc9b7b8172806f5d3c0f7c4bfced47"
+          }
+        }
+      },
+      "1205": {
+        "name": "刃",
+        "element": "风",
+        "portraits": {
+          "face": {
+            "path": "sr/1205/face.png",
+            "source": "resources/meta-sr/character/刃/imgs/face.webp",
+            "sha": "5a81a0b5a2e119710db7ec69d8d7e34cd7e187be"
+          }
+        }
+      },
+      "1206": {
+        "name": "素裳",
+        "element": "物理",
+        "portraits": {
+          "face": {
+            "path": "sr/1206/face.png",
+            "source": "resources/meta-sr/character/素裳/imgs/face.webp",
+            "sha": "e24557d4ca989a06df7486e6428df250541c504a"
+          }
+        }
+      },
+      "1207": {
+        "name": "驭空",
+        "element": "虚数",
+        "portraits": {
+          "face": {
+            "path": "sr/1207/face.png",
+            "source": "resources/meta-sr/character/驭空/imgs/face.webp",
+            "sha": "7b1bf31191ce78a148fd92a120a82183d46e3ef5"
+          }
+        }
+      },
+      "1208": {
+        "name": "符玄",
+        "element": "量子",
+        "portraits": {
+          "face": {
+            "path": "sr/1208/face.png",
+            "source": "resources/meta-sr/character/符玄/imgs/face.webp",
+            "sha": "f081949d693c2a1375ff1d36f448ae6f069c0b75"
+          }
+        }
+      },
+      "1209": {
+        "name": "彦卿",
+        "element": "冰",
+        "portraits": {
+          "face": {
+            "path": "sr/1209/face.png",
+            "source": "resources/meta-sr/character/彦卿/imgs/face.webp",
+            "sha": "28d24a91b03d04616093e5b08544bfeb4e10d3d2"
+          }
+        }
+      },
+      "1210": {
+        "name": "桂乃芬",
+        "element": "火",
+        "portraits": {
+          "face": {
+            "path": "sr/1210/face.png",
+            "source": "resources/meta-sr/character/桂乃芬/imgs/face.webp",
+            "sha": "3aaba15abe1c8182f9b96e48190d65320b836bf2"
+          }
+        }
+      },
+      "1211": {
+        "name": "白露",
+        "element": "雷",
+        "portraits": {
+          "face": {
+            "path": "sr/1211/face.png",
+            "source": "resources/meta-sr/character/白露/imgs/face.webp",
+            "sha": "2c917c10eef1e74ba87690ac9b5bc5d7a435a15d"
+          }
+        }
+      },
+      "1212": {
+        "name": "镜流",
+        "element": "冰",
+        "portraits": {
+          "face": {
+            "path": "sr/1212/face.png",
+            "source": "resources/meta-sr/character/镜流/imgs/face.webp",
+            "sha": "a52ca67631e514a84dde488a2b85c1f8357260b8"
+          }
+        }
+      },
+      "1213": {
+        "name": "丹恒•饮月",
+        "element": "虚数",
+        "portraits": {
+          "face": {
+            "path": "sr/1213/face.png",
+            "source": "resources/meta-sr/character/丹恒•饮月/imgs/face.webp",
+            "sha": "e66b6c75e7ac8eddd8df68efa5b663e71e5c7247"
+          }
+        }
+      },
+      "1214": {
+        "name": "雪衣",
+        "element": "量子",
+        "portraits": {
+          "face": {
+            "path": "sr/1214/face.png",
+            "source": "resources/meta-sr/character/雪衣/imgs/face.webp",
+            "sha": "f154d7a9e1d9084ff841c67b0c8737f998626ed7"
+          }
+        }
+      },
+      "1215": {
+        "name": "寒鸦",
+        "element": "物理",
+        "portraits": {
+          "face": {
+            "path": "sr/1215/face.png",
+            "source": "resources/meta-sr/character/寒鸦/imgs/face.webp",
+            "sha": "4abff0a0d1356af5b436ab179fa5b20d7a8379de"
+          }
+        }
+      },
+      "1217": {
+        "name": "藿藿",
+        "element": "风",
+        "portraits": {
+          "face": {
+            "path": "sr/1217/face.png",
+            "source": "resources/meta-sr/character/藿藿/imgs/face.webp",
+            "sha": "408220dd8bfbbe7264cb1e409308de2a11b62e5b"
+          }
+        }
+      },
+      "1218": {
+        "name": "椒丘",
+        "element": "火",
+        "portraits": {
+          "face": {
+            "path": "sr/1218/face.png",
+            "source": "resources/meta-sr/character/椒丘/imgs/face.webp",
+            "sha": "55df78e1f57eefcb2904f8b06d8dd77823ea785a"
+          }
+        }
+      },
+      "1220": {
+        "name": "飞霄",
+        "element": "风",
+        "portraits": {
+          "face": {
+            "path": "sr/1220/face.png",
+            "source": "resources/meta-sr/character/飞霄/imgs/face.webp",
+            "sha": "52b5180dd9e14ad85ae937ab75551688d1285504"
+          }
+        }
+      },
+      "1221": {
+        "name": "云璃",
+        "element": "物理",
+        "portraits": {
+          "face": {
+            "path": "sr/1221/face.png",
+            "source": "resources/meta-sr/character/云璃/imgs/face.webp",
+            "sha": "4bd21dc49420f58c16ffc1e68bba50651875e2d8"
+          }
+        }
+      },
+      "1222": {
+        "name": "灵砂",
+        "element": "火",
+        "portraits": {
+          "face": {
+            "path": "sr/1222/face.png",
+            "source": "resources/meta-sr/character/灵砂/imgs/face.webp",
+            "sha": "0af2b0e1bf0ada9da7a11efafee35736f61c437a"
+          }
+        }
+      },
+      "1223": {
+        "name": "貊泽",
+        "element": "雷",
+        "portraits": {
+          "face": {
+            "path": "sr/1223/face.png",
+            "source": "resources/meta-sr/character/貊泽/imgs/face.webp",
+            "sha": "50fb1c08b7b803f1685a7e2b4abb264b8afad48e"
+          }
+        }
+      },
+      "1224": {
+        "name": "三月七·巡猎",
+        "element": "虚数",
+        "portraits": {
+          "face": {
+            "path": "sr/1224/face.png",
+            "source": "resources/meta-sr/character/三月七·巡猎/imgs/face.webp",
+            "sha": "6562293fb372bf9cdc57ce7d203e5f8cc2c7fd36"
+          }
+        }
+      },
+      "1225": {
+        "name": "忘归人",
+        "element": "火",
+        "portraits": {
+          "face": {
+            "path": "sr/1225/face.png",
+            "source": "resources/meta-sr/character/忘归人/imgs/face.webp",
+            "sha": "02e5e63e1d357cdd967cc72ef3ae84703deb6841"
+          }
+        }
+      },
+      "1301": {
+        "name": "加拉赫",
+        "element": "火",
+        "portraits": {
+          "face": {
+            "path": "sr/1301/face.png",
+            "source": "resources/meta-sr/character/加拉赫/imgs/face.webp",
+            "sha": "f9ec78b04823d652f0d7786c6cd2a223fc8a6cea"
+          }
+        }
+      },
+      "1302": {
+        "name": "银枝",
+        "element": "物理",
+        "portraits": {
+          "face": {
+            "path": "sr/1302/face.png",
+            "source": "resources/meta-sr/character/银枝/imgs/face.webp",
+            "sha": "91b4dafe9a2760c986dc23265cb845e960b299cd"
+          }
+        }
+      },
+      "1303": {
+        "name": "阮•梅",
+        "element": "冰",
+        "portraits": {
+          "face": {
+            "path": "sr/1303/face.png",
+            "source": "resources/meta-sr/character/阮•梅/imgs/face.webp",
+            "sha": "c882ed9ed96698b99401943f50aecfb7df30cd9c"
+          }
+        }
+      },
+      "1304": {
+        "name": "砂金",
+        "element": "虚数",
+        "portraits": {
+          "face": {
+            "path": "sr/1304/face.png",
+            "source": "resources/meta-sr/character/砂金/imgs/face.webp",
+            "sha": "b32aa4c62a20a5b63e80a7fdca24c376139918fc"
+          }
+        }
+      },
+      "1305": {
+        "name": "真理医生",
+        "element": "虚数",
+        "portraits": {
+          "face": {
+            "path": "sr/1305/face.png",
+            "source": "resources/meta-sr/character/真理医生/imgs/face.webp",
+            "sha": "fbbbe0fbeb381b6984b81dc5921bb8b101b82c66"
+          }
+        }
+      },
+      "1306": {
+        "name": "花火",
+        "element": "量子",
+        "portraits": {
+          "face": {
+            "path": "sr/1306/face.png",
+            "source": "resources/meta-sr/character/花火/imgs/face.webp",
+            "sha": "fdb4fbfc4d771bb9191eeb5708b611f6b8ce15c3"
+          }
+        }
+      },
+      "1307": {
+        "name": "黑天鹅",
+        "element": "风",
+        "portraits": {
+          "face": {
+            "path": "sr/1307/face.png",
+            "source": "resources/meta-sr/character/黑天鹅/imgs/face.webp",
+            "sha": "d2519a9d6ff127d6199a9f639f8b9e5bdac4b368"
+          }
+        }
+      },
+      "1308": {
+        "name": "黄泉",
+        "element": "雷",
+        "portraits": {
+          "face": {
+            "path": "sr/1308/face.png",
+            "source": "resources/meta-sr/character/黄泉/imgs/face.webp",
+            "sha": "fae45eb4136e86aea878dda60d2c1cd887a89693"
+          }
+        }
+      },
+      "1309": {
+        "name": "知更鸟",
+        "element": "物理",
+        "portraits": {
+          "face": {
+            "path": "sr/1309/face.png",
+            "source": "resources/meta-sr/character/知更鸟/imgs/face.webp",
+            "sha": "97b2a34ee1549843f1715f7c265227ffc5639cad"
+          }
+        }
+      },
+      "1310": {
+        "name": "流萤",
+        "element": "火",
+        "portraits": {
+          "face": {
+            "path": "sr/1310/face.png",
+            "source": "resources/meta-sr/character/流萤/imgs/face.webp",
+            "sha": "e4fc7a7b9b547410fea9c596f6a3a56844d4e231"
+          }
+        }
+      },
+      "1312": {
+        "name": "米沙",
+        "element": "冰",
+        "portraits": {
+          "face": {
+            "path": "sr/1312/face.png",
+            "source": "resources/meta-sr/character/米沙/imgs/face.webp",
+            "sha": "5cbcc9298ae92fdaa072c056841dff63be034106"
+          }
+        }
+      },
+      "1313": {
+        "name": "星期日",
+        "element": "虚数",
+        "portraits": {
+          "face": {
+            "path": "sr/1313/face.png",
+            "source": "resources/meta-sr/character/星期日/imgs/face.webp",
+            "sha": "d2bbafe0a2ed1fa216f33d23a504cd054f4b6115"
+          }
+        }
+      },
+      "1314": {
+        "name": "翡翠",
+        "element": "量子",
+        "portraits": {
+          "face": {
+            "path": "sr/1314/face.png",
+            "source": "resources/meta-sr/character/翡翠/imgs/face.webp",
+            "sha": "1278a64c7e2876a04ddb4f3935e96bcdba3df88c"
+          }
+        }
+      },
+      "1315": {
+        "name": "波提欧",
+        "element": "物理",
+        "portraits": {
+          "face": {
+            "path": "sr/1315/face.png",
+            "source": "resources/meta-sr/character/波提欧/imgs/face.webp",
+            "sha": "6b6a476f17749b10ffca747e24ab2ff59a08c39e"
+          }
+        }
+      },
+      "1317": {
+        "name": "乱破",
+        "element": "虚数",
+        "portraits": {
+          "face": {
+            "path": "sr/1317/face.png",
+            "source": "resources/meta-sr/character/乱破/imgs/face.webp",
+            "sha": "6768d67c4f6a106802dea490d58a44d8396c5a1f"
+          }
+        }
+      },
+      "1321": {
+        "name": "大丽花",
+        "element": "火",
+        "portraits": {
+          "face": {
+            "path": "sr/1321/face.png",
+            "source": "resources/meta-sr/character/大丽花/imgs/face.webp",
+            "sha": "ef4b44b7d35335237b918780f61da61ee82027fe"
+          }
+        }
+      },
+      "1401": {
+        "name": "大黑塔",
+        "element": "冰",
+        "portraits": {
+          "face": {
+            "path": "sr/1401/face.png",
+            "source": "resources/meta-sr/character/大黑塔/imgs/face.webp",
+            "sha": "d9c525bb78b563c4dfe2295866743232dbce8fd6"
+          }
+        }
+      },
+      "1402": {
+        "name": "阿格莱雅",
+        "element": "雷",
+        "portraits": {
+          "face": {
+            "path": "sr/1402/face.png",
+            "source": "resources/meta-sr/character/阿格莱雅/imgs/face.webp",
+            "sha": "91604c8147bea8878a07ac5902ad57b0767119dc"
+          }
+        }
+      },
+      "1403": {
+        "name": "缇宝",
+        "element": "量子",
+        "portraits": {
+          "face": {
+            "path": "sr/1403/face.png",
+            "source": "resources/meta-sr/character/缇宝/imgs/face.webp",
+            "sha": "4cd4bb6377bf17fba0be99b6d3391decee310072"
+          }
+        }
+      },
+      "1404": {
+        "name": "万敌",
+        "element": "虚数",
+        "portraits": {
+          "face": {
+            "path": "sr/1404/face.png",
+            "source": "resources/meta-sr/character/万敌/imgs/face.webp",
+            "sha": "ee0e8d9ad3c2c10045c1035d557e928ff63392e3"
+          }
+        }
+      },
+      "1405": {
+        "name": "那刻夏",
+        "element": "风",
+        "portraits": {
+          "face": {
+            "path": "sr/1405/face.png",
+            "source": "resources/meta-sr/character/那刻夏/imgs/face.webp",
+            "sha": "2a3db1aa3e0c254dafc3905dd2c795e155a055b8"
+          }
+        }
+      },
+      "1406": {
+        "name": "赛飞儿",
+        "element": "量子",
+        "portraits": {
+          "face": {
+            "path": "sr/1406/face.png",
+            "source": "resources/meta-sr/character/赛飞儿/imgs/face.webp",
+            "sha": "71696b0b54f637e270242a30514b71744734946b"
+          }
+        }
+      },
+      "1407": {
+        "name": "遐蝶",
+        "element": "量子",
+        "portraits": {
+          "face": {
+            "path": "sr/1407/face.png",
+            "source": "resources/meta-sr/character/遐蝶/imgs/face.webp",
+            "sha": "34bb60cbc51e55a757f7efce254e86878b515ee6"
+          }
+        }
+      },
+      "1408": {
+        "name": "白厄",
+        "element": "物理",
+        "portraits": {
+          "face": {
+            "path": "sr/1408/face.png",
+            "source": "resources/meta-sr/character/白厄/imgs/face.webp",
+            "sha": "2b70c30023b3276bf281025490549816bee39c42"
+          }
+        }
+      },
+      "1409": {
+        "name": "风堇",
+        "element": "风",
+        "portraits": {
+          "face": {
+            "path": "sr/1409/face.png",
+            "source": "resources/meta-sr/character/风堇/imgs/face.webp",
+            "sha": "5af7c12fe415a5346ccadae42c9a76dbeb69c363"
+          }
+        }
+      },
+      "1410": {
+        "name": "海瑟音",
+        "element": "物理",
+        "portraits": {
+          "face": {
+            "path": "sr/1410/face.png",
+            "source": "resources/meta-sr/character/海瑟音/imgs/face.webp",
+            "sha": "fd0c67aa1e18d021fcb1336b6ea71bf010dee0a6"
+          }
+        }
+      },
+      "1412": {
+        "name": "刻律德菈",
+        "element": "风",
+        "portraits": {
+          "face": {
+            "path": "sr/1412/face.png",
+            "source": "resources/meta-sr/character/刻律德菈/imgs/face.webp",
+            "sha": "955b357572dc94c558895af72f1aea4b4a487d59"
+          }
+        }
+      },
+      "1413": {
+        "name": "长夜月",
+        "element": "冰",
+        "portraits": {
+          "face": {
+            "path": "sr/1413/face.png",
+            "source": "resources/meta-sr/character/长夜月/imgs/face.webp",
+            "sha": "d7332dcc4c9495d20ab8f26174afa84c72386936"
+          }
+        }
+      },
+      "1414": {
+        "name": "丹恒•腾荒",
+        "element": "物理",
+        "portraits": {
+          "face": {
+            "path": "sr/1414/face.png",
+            "source": "resources/meta-sr/character/丹恒•腾荒/imgs/face.webp",
+            "sha": "f29ce18576c104ad82211c841369971d9af92eb0"
+          }
+        }
+      },
+      "1415": {
+        "name": "昔涟",
+        "element": "冰",
+        "portraits": {
+          "face": {
+            "path": "sr/1415/face.png",
+            "source": "resources/meta-sr/character/昔涟/imgs/face.webp",
+            "sha": "84b5f67c969886dc42b939c87827a4eaeea653d5"
+          }
+        }
+      },
+      "1501": {
+        "name": "火花",
+        "element": "火",
+        "portraits": {
+          "face": {
+            "path": "sr/1501/face.png",
+            "source": "resources/meta-sr/character/火花/imgs/face.webp",
+            "sha": "584db217d60e4052b46a1a84ab12d6a7e68afb90"
+          }
+        }
+      },
+      "1502": {
+        "name": "爻光",
+        "element": "物理",
+        "portraits": {
+          "face": {
+            "path": "sr/1502/face.png",
+            "source": "resources/meta-sr/character/爻光/imgs/face.webp",
+            "sha": "fd2fd9d2dfe15215650b062e68530c4b831b3a7e"
+          }
+        }
+      },
+      "1503": {
+        "name": "真珠",
+        "element": "冰",
+        "portraits": {
+          "face": {
+            "path": "sr/1503/face.png",
+            "source": "resources/meta-sr/character/真珠/imgs/face.webp",
+            "sha": "e07493712f73f464275f4da16108972fa3e8bfc5"
+          }
+        }
+      },
+      "1504": {
+        "name": "不死途",
+        "element": "雷",
+        "portraits": {
+          "face": {
+            "path": "sr/1504/face.png",
+            "source": "resources/meta-sr/character/不死途/imgs/face.webp",
+            "sha": "26dbe80a90635d25c6de9c464fe60e82598b2445"
+          }
+        }
+      },
+      "1505": {
+        "name": "绯英",
+        "element": "物理",
+        "portraits": {
+          "face": {
+            "path": "sr/1505/face.png",
+            "source": "resources/meta-sr/character/绯英/imgs/face.webp",
+            "sha": "a6e611e52d5a983a6ff61ba0d0fb66ae62cce4b6"
+          }
+        }
+      },
+      "1506": {
+        "name": "银狼LV.999",
+        "element": "虚数",
+        "portraits": {
+          "face": {
+            "path": "sr/1506/face.png",
+            "source": "resources/meta-sr/character/银狼LV.999/imgs/face.webp",
+            "sha": "898ef0dae8cd6dd0a8d94bde5f0d5ee083873dcd"
+          }
+        }
+      },
+      "1507": {
+        "name": "千冶•刃",
+        "element": "火",
+        "portraits": {
+          "face": {
+            "path": "sr/1507/face.png",
+            "source": "resources/meta-sr/character/千冶•刃/imgs/face.webp",
+            "sha": "9fb3646510a7e9338833a0394657a6298ee572fa"
+          }
+        }
+      },
+      "1508": {
+        "name": "远坂凛",
+        "element": "量子",
+        "portraits": {
+          "face": {
+            "path": "sr/1508/face.png",
+            "source": "resources/meta-sr/character/远坂凛/imgs/face.webp",
+            "sha": "6c2e826262b038403fe3ff59d920434bb06b3e02"
+          }
+        }
+      },
+      "1509": {
+        "name": "吉尔伽美什",
+        "element": "雷",
+        "portraits": {
+          "face": {
+            "path": "sr/1509/face.png",
+            "source": "resources/meta-sr/character/吉尔伽美什/imgs/face.webp",
+            "sha": "cc55e795552522d5fe51748702972106fad283b2"
+          }
+        }
+      },
+      "1510": {
+        "name": "姬子•启行",
+        "element": "火",
+        "portraits": {
+          "face": {
+            "path": "sr/1510/face.png",
+            "source": "resources/meta-sr/character/姬子•启行/imgs/face.webp",
+            "sha": "7f95a33e6e35d363c30d7459027aefc9026202ec"
+          }
+        }
+      },
+      "1511": {
+        "name": "星神★阿哈",
+        "element": "量子",
+        "portraits": {
+          "face": {
+            "path": "sr/1511/face.png",
+            "source": "resources/meta-sr/character/星神★阿哈/imgs/face.webp",
+            "sha": "b28890631cc0ba55e32495effb8a9c22d09e0317"
+          }
+        }
+      },
+      "1512": {
+        "name": "知更鸟•晴歌",
+        "element": "风",
+        "portraits": {
+          "face": {
+            "path": "sr/1512/face.png",
+            "source": "resources/meta-sr/character/知更鸟•晴歌/imgs/face.webp",
+            "sha": "c1bb0ae53f2f4db4e85b0a0a636ced2c0717b1b4"
+          }
+        }
+      },
+      "1513": {
+        "name": "砂金•戏浪",
+        "element": "量子",
+        "portraits": {
+          "face": {
+            "path": "sr/1513/face.png",
+            "source": "resources/meta-sr/character/砂金•戏浪/imgs/face.webp",
+            "sha": "331d0b3e6dee291408d1c8fb1f22f6a511c9b5ad"
+          }
+        }
+      },
+      "2004": {
+        "name": "瓦尔特Pro",
+        "element": "虚数",
+        "portraits": {
+          "face": {
+            "path": "sr/2004/face.png",
+            "source": "resources/meta-sr/character/瓦尔特Pro/imgs/face.webp",
+            "sha": "d808290b992a379fb432d31dc21568291bbc664a"
+          }
+        }
+      },
+      "2005": {
+        "name": "卡芙卡Pro",
+        "element": "雷",
+        "portraits": {
+          "face": {
+            "path": "sr/2005/face.png",
+            "source": "resources/meta-sr/character/卡芙卡Pro/imgs/face.webp",
+            "sha": "d1d2e5ef5217c80855a5ec204e51b6b2ed5a0f1b"
+          }
+        }
+      },
+      "2006": {
+        "name": "银狼Pro",
+        "element": "量子",
+        "portraits": {
+          "face": {
+            "path": "sr/2006/face.png",
+            "source": "resources/meta-sr/character/银狼Pro/imgs/face.webp",
+            "sha": "dc4a2e6318769ed365c5185e526ca41ea3ec5a66"
+          }
+        }
+      },
+      "2102": {
+        "name": "希儿Pro",
+        "element": "量子",
+        "portraits": {
+          "face": {
+            "path": "sr/2102/face.png",
+            "source": "resources/meta-sr/character/希儿Pro/imgs/face.webp",
+            "sha": "8974fb7ab5a0398b109a9db64614e19e87ba1003"
+          }
+        }
+      },
+      "2205": {
+        "name": "刃Pro",
+        "element": "风",
+        "portraits": {
+          "face": {
+            "path": "sr/2205/face.png",
+            "source": "resources/meta-sr/character/刃Pro/imgs/face.webp",
+            "sha": "49d40de89a0751b57974b1d1acbb0c349b7fbee8"
+          }
+        }
+      },
+      "2212": {
+        "name": "镜流Pro",
+        "element": "冰",
+        "portraits": {
+          "face": {
+            "path": "sr/2212/face.png",
+            "source": "resources/meta-sr/character/镜流Pro/imgs/face.webp",
+            "sha": "df447d2e5e55e83e24c2ee8e3c47bfac13ff1619"
+          }
+        }
+      },
+      "2217": {
+        "name": "藿藿Pro",
+        "element": "风",
+        "portraits": {
+          "face": {
+            "path": "sr/2217/face.png",
+            "source": "resources/meta-sr/character/藿藿Pro/imgs/face.webp",
+            "sha": "408220dd8bfbbe7264cb1e409308de2a11b62e5b"
+          }
+        }
+      },
+      "2306": {
+        "name": "花火Pro",
+        "element": "量子",
+        "portraits": {
+          "face": {
+            "path": "sr/2306/face.png",
+            "source": "resources/meta-sr/character/花火Pro/imgs/face.webp",
+            "sha": "5e7a9bf81af1551a42ae17a3bf6f105e5841d663"
+          }
+        }
+      },
+      "2307": {
+        "name": "黑天鹅Pro",
+        "element": "风",
+        "portraits": {
+          "face": {
+            "path": "sr/2307/face.png",
+            "source": "resources/meta-sr/character/黑天鹅Pro/imgs/face.webp",
+            "sha": "526c213d9a3c0de4a9c0d738b741a01fdd4c678f"
+          }
+        }
+      },
+      "2310": {
+        "name": "流萤Pro",
+        "element": "火",
+        "portraits": {
+          "face": {
+            "path": "sr/2310/face.png",
+            "source": "resources/meta-sr/character/流萤Pro/imgs/face.webp",
+            "sha": "e4fc7a7b9b547410fea9c596f6a3a56844d4e231"
+          }
+        }
+      },
+      "8001": {
+        "name": "穹·毁灭",
+        "element": "物理",
+        "portraits": {
+          "face": {
+            "path": "sr/8001/face.png",
+            "source": "resources/meta-sr/character/穹·毁灭/imgs/face.webp",
+            "sha": "e05068f95a510e470be671d7822abc112a715ffb"
+          }
+        }
+      },
+      "8002": {
+        "name": "星·毁灭",
+        "element": "物理",
+        "portraits": {
+          "face": {
+            "path": "sr/8002/face.png",
+            "source": "resources/meta-sr/character/星·毁灭/imgs/face.webp",
+            "sha": "c878859f9a7b875f404de558bdae10b01cb45fa1"
+          }
+        }
+      },
+      "8003": {
+        "name": "穹·存护",
+        "element": "火",
+        "portraits": {
+          "face": {
+            "path": "sr/8003/face.png",
+            "source": "resources/meta-sr/character/穹·存护/imgs/face.webp",
+            "sha": "83c7d6904cac275108f3c7e01919431e617cab4c"
+          }
+        }
+      },
+      "8004": {
+        "name": "星·存护",
+        "element": "火",
+        "portraits": {
+          "face": {
+            "path": "sr/8004/face.png",
+            "source": "resources/meta-sr/character/星·存护/imgs/face.webp",
+            "sha": "67c47a93e81a7b6a4fb51b53be68ffc537002896"
+          }
+        }
+      },
+      "8005": {
+        "name": "穹·同谐",
+        "element": "虚数",
+        "portraits": {
+          "face": {
+            "path": "sr/8005/face.png",
+            "source": "resources/meta-sr/character/穹·同谐/imgs/face.webp",
+            "sha": "241420cca162c7a34f9b87f1fde8bc98e11fb9f8"
+          }
+        }
+      },
+      "8006": {
+        "name": "星·同谐",
+        "element": "虚数",
+        "portraits": {
+          "face": {
+            "path": "sr/8006/face.png",
+            "source": "resources/meta-sr/character/星·同谐/imgs/face.webp",
+            "sha": "5fe33534aa05477d4b3dda197a02a0bbdaf4a91d"
+          }
+        }
+      },
+      "8007": {
+        "name": "穹·记忆",
+        "element": "冰",
+        "portraits": {
+          "face": {
+            "path": "sr/8007/face.png",
+            "source": "resources/meta-sr/character/穹·记忆/imgs/face.webp",
+            "sha": "3772b14353c81dc1f06364fc55a4730a15eac4d4"
+          }
+        }
+      },
+      "8008": {
+        "name": "星·记忆",
+        "element": "冰",
+        "portraits": {
+          "face": {
+            "path": "sr/8008/face.png",
+            "source": "resources/meta-sr/character/星·记忆/imgs/face.webp",
+            "sha": "6f38297a677268e4e45cc3d01d84996deea9d080"
+          }
+        }
+      },
+      "8009": {
+        "name": "穹·欢愉",
+        "element": "雷",
+        "portraits": {
+          "face": {
+            "path": "sr/8009/face.png",
+            "source": "resources/meta-sr/character/穹·欢愉/imgs/face.webp",
+            "sha": "04585c398d045ecc44d44d33bb3102ee98fb67e5"
+          }
+        }
+      },
+      "8010": {
+        "name": "星·欢愉",
+        "element": "雷",
+        "portraits": {
+          "face": {
+            "path": "sr/8010/face.png",
+            "source": "resources/meta-sr/character/星·欢愉/imgs/face.webp",
+            "sha": "92b5ad9c61550a03b98cc9b579ef9b78ed00c058"
+          }
+        }
+      }
+    }
+  }
+}

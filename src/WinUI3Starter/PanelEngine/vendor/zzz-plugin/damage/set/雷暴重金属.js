@@ -1,0 +1,14 @@
+/** @type {import('#interface').buff[]} */
+export const buffs = [
+  {
+    type: '增伤',
+    value: 0.1,
+    check: 2,
+    element: 'Electric'
+  },
+  {
+    type: '攻击力',
+    value: 0.28,
+    check: 4
+  }
+]

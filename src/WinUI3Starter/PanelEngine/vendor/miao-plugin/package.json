@@ -1,0 +1,13 @@
+{
+  "name": "miao-plugin",
+  "version": "2.3.3",
+  "author": "Yoimiya-Kokomi",
+  "description": "miao-plugin",
+  "type": "module",
+  "scripts": {},
+  "imports": {
+    "#miao": "./components/index.js",
+    "#miao.models": "./models/index.js",
+    "#miao.path": "./tools/path.js"
+  }
+}

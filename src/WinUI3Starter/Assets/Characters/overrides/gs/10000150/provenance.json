@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "game": "gs",
+  "characterId": "10000150",
+  "characterName": "奥黛塔",
+  "sourceRevision": "d0048a0ac0459fc2739279fb020cd977f3afbdbe",
+  "sourcePortrait": "src/WinUI3Starter/Assets/Characters/gs/10000150/face.png",
+  "styleReferenceIds": [
+    "10000002",
+    "10000037",
+    "10000035"
+  ],
+  "generationTool": "ImageGen",
+  "status": "approved",
+  "candidate": "artifacts/design/character-showcase/generated/gs/10000150/odette-q-01.png",
+  "file": "face-q.png",
+  "sha256": "67b88d142bda937ecbaf34b6571477631150569e7468ec80e8bbdd76e787c114",
+  "image": {
+    "alpha": true,
+    "width": 256,
+    "height": 256
+  }
+}
