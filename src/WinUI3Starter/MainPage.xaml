@@ -1,18 +1,163 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 <Page
     x:Class="WinUI3Starter.MainPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:local="using:WinUI3Starter"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    mc:Ignorable="d">
+    FontFamily="Microsoft YaHei UI"
+    Foreground="{ThemeResource LoginInk}"
+    Background="{ThemeResource LoginBackdrop}">
+    <Page.Resources>
+        <Style x:Key="FieldLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="17" />
+            <Setter Property="Margin" Value="1,0,0,0" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="{ThemeResource LoginInk}" />
+        </Style>
+        <Style x:Key="FieldChrome" TargetType="Control">
+            <Setter Property="Height" Value="40" />
+            <Setter Property="Padding" Value="16,8,15,3" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="CornerRadius" Value="5" />
+            <Setter Property="Background" Value="{ThemeResource LoginSurface}" />
+            <Setter Property="BorderBrush" Value="{ThemeResource LoginStroke}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Foreground" Value="{ThemeResource LoginInk}" />
+            <Setter Property="FontSize" Value="16" />
+        </Style>
+        <Style TargetType="TextBox" BasedOn="{StaticResource FieldChrome}">
+            <Setter Property="PlaceholderForeground" Value="{ThemeResource LoginMuted}" />
+            <Setter Property="FontWeight" Value="Medium" />
+            <Setter Property="IsSpellCheckEnabled" Value="False" />
+        </Style>
+        <Style TargetType="PasswordBox" BasedOn="{StaticResource FieldChrome}" />
+    </Page.Resources>
 
-    <!--
-        This is the main content area of your application.
-        Add your UI elements here — for example, controls, layouts, and data-bound views.
-        Use 'dotnet new winui-page' to create additional pages and navigate to them via
-        the Frame in MainWindow (RootFrame).
-    -->
-    <Grid />
+    <Grid SizeChanged="PageSizeChanged">
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup>
+                <VisualState x:Name="Desktop" />
+                <VisualState x:Name="Compact">
+                    <VisualState.Setters>
+                        <Setter Target="Artwork.Visibility" Value="Collapsed" />
+                        <Setter Target="Mist.(Grid.Column)" Value="0" />
+                        <Setter Target="Mist.(Grid.ColumnSpan)" Value="4" />
+                        <Setter Target="FormScroll.(Grid.Column)" Value="0" />
+                        <Setter Target="FormScroll.(Grid.ColumnSpan)" Value="4" />
+                        <Setter Target="FormScroll.Margin" Value="20,0" />
+                        <Setter Target="Heading.FontSize" Value="40" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition x:Name="ArtworkColumn" Width="855*" />
+            <ColumnDefinition Width="24*" />
+            <ColumnDefinition Width="522*" />
+            <ColumnDefinition Width="86*" />
+        </Grid.ColumnDefinitions>
+
+        <Image x:Name="Mist" Grid.Column="1" Grid.ColumnSpan="3" Source="ms-appx:///Assets/LoginMist.png"
+               Stretch="Fill" Opacity="{ThemeResource LoginTextureOpacity}" IsHitTestVisible="False"
+               AutomationProperties.AccessibilityView="Raw" />
+        <Border x:Name="Artwork" IsHitTestVisible="False">
+            <Border.Background>
+                <ImageBrush ImageSource="ms-appx:///Assets/LoginArtwork.png" Stretch="UniformToFill"
+                            AlignmentX="Right" AlignmentY="Center" />
+            </Border.Background>
+        </Border>
+
+        <ScrollViewer x:Name="FormScroll" Grid.Column="2"
+                      HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled"
+                      HorizontalContentAlignment="Stretch" VerticalScrollBarVisibility="Auto"
+                      IsTabStop="True" UseSystemFocusVisuals="False" Loaded="FormLoaded">
+            <Grid x:Name="FormLayout">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="34*" MinHeight="16" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="66*" MinHeight="16" />
+                </Grid.RowDefinitions>
+                <Viewbox Grid.Row="1" Stretch="Uniform">
+                    <StackPanel Width="348">
+                        <TextBlock x:Name="Heading" Margin="-1,0,0,31" Text="账号登录"
+                                   FontSize="50" CharacterSpacing="75" FontWeight="Bold" Foreground="{ThemeResource LoginInk}"
+                                   AutomationProperties.HeadingLevel="Level1" />
+
+                        <StackPanel x:Name="Fields" Spacing="22">
+                            <StackPanel Spacing="4">
+                                <TextBlock x:Name="EmailLabel" Text="邮箱" Style="{StaticResource FieldLabel}" />
+                                <TextBox x:Name="EmailBox" Margin="0,0,4,0" AutomationProperties.LabeledBy="{Binding ElementName=EmailLabel}"
+                                         AutomationProperties.AutomationId="LoginEmail" InputScope="EmailSmtpAddress"
+                                         PlaceholderText="请输入邮箱地址" TextChanged="InputChanged" KeyDown="FieldKeyDown" />
+                            </StackPanel>
+                            <StackPanel Spacing="4">
+                                <TextBlock x:Name="PasswordLabel" Text="密码" Style="{StaticResource FieldLabel}" />
+                                <Grid Margin="0,0,3,0">
+                                    <PasswordBox x:Name="PasswordInput" Padding="16,8,40,3" FontWeight="Medium"
+                                                 AutomationProperties.LabeledBy="{Binding ElementName=PasswordLabel}"
+                                                 AutomationProperties.AutomationId="LoginPassword"
+                                                 PlaceholderText="请输入密码" PasswordRevealMode="Hidden"
+                                                 PasswordChanged="InputChanged" KeyDown="FieldKeyDown">
+                                        <PasswordBox.Resources>
+                                            <ResourceDictionary>
+                                                <ResourceDictionary.ThemeDictionaries>
+                                                    <ResourceDictionary x:Key="Default">
+                                                        <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="#66738D" />
+                                                    </ResourceDictionary>
+                                                    <ResourceDictionary x:Key="HighContrast">
+                                                        <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="{ThemeResource SystemColorWindowTextColor}" />
+                                                    </ResourceDictionary>
+                                                </ResourceDictionary.ThemeDictionaries>
+                                            </ResourceDictionary>
+                                        </PasswordBox.Resources>
+                                    </PasswordBox>
+                                    <Button x:Name="RevealButton" Width="38" Height="34" Margin="0,0,3,0"
+                                                  HorizontalAlignment="Right" VerticalAlignment="Center" Padding="0"
+                                                  Background="Transparent" BorderThickness="0"
+                                                  Foreground="{ThemeResource LoginInk}" AutomationProperties.Name="显示密码"
+                                                  ToolTipService.ToolTip="显示密码" Click="RevealPassword">
+                                        <Grid>
+                                            <BitmapIcon Width="23" Height="17" UriSource="ms-appx:///Assets/RevealPassword.png" />
+                                            <Line x:Name="EyeSlash" X1="4" Y1="2" X2="19" Y2="15"
+                                                  Stroke="{ThemeResource LoginInk}" StrokeThickness="1.6"
+                                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                                  IsHitTestVisible="False" Visibility="Collapsed" />
+                                        </Grid>
+                                    </Button>
+                                </Grid>
+                            </StackPanel>
+                            <StackPanel Spacing="4">
+                                <TextBlock x:Name="CodeLabel" Text="验证码" Style="{StaticResource FieldLabel}" />
+                                <Grid ColumnSpacing="12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="296*" />
+                                        <ColumnDefinition Width="204*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="CodeBox" AutomationProperties.LabeledBy="{Binding ElementName=CodeLabel}"
+                                             AutomationProperties.AutomationId="LoginCode" PlaceholderText="输入验证码"
+                                             InputScope="Number" MaxLength="6" TextChanged="InputChanged" KeyDown="FieldKeyDown" />
+                                    <Button x:Name="SendButton" Grid.Column="1" HorizontalAlignment="Stretch" Padding="4,0" FontSize="16"
+                                            Style="{StaticResource FieldChrome}" FontWeight="Bold"
+                                            Foreground="{ThemeResource LoginBlue}" Content="获取验证码"
+                                            AutomationProperties.AutomationId="RequestCode" Click="RequestCode" />
+                                </Grid>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <Button x:Name="SubmitButton" Margin="0,35,0,0" Height="45" HorizontalAlignment="Stretch"
+                                Style="{StaticResource AccentButtonStyle}" CornerRadius="5"
+                                Background="{ThemeResource LoginBlue}" Foreground="{ThemeResource LoginOnBlue}"
+                                FontSize="20" FontWeight="Bold" Content="登录"
+                                AutomationProperties.AutomationId="SubmitLogin" Click="SubmitLogin" />
+                    </StackPanel>
+                </Viewbox>
+                <StackPanel Grid.Row="2" Margin="0,8,0,0" VerticalAlignment="Top" Spacing="4">
+                    <TextBlock x:Name="Feedback" FontSize="14" TextWrapping="WrapWholeWords"
+                               Foreground="{ThemeResource LoginInk}" AutomationProperties.LiveSetting="Polite"
+                               Visibility="Collapsed" />
+                    <Button x:Name="RestartButton" Content="重新开始登录" Visibility="Collapsed"
+                            Click="RestartLogin" />
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
 </Page>

@@ -8,9 +8,31 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
-                <!-- Other merged dictionaries here -->
             </ResourceDictionary.MergedDictionaries>
-            <!-- Other app resources here -->
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Default">
+                    <SolidColorBrush x:Key="LoginBackdrop" Color="#F5EAF2FD" />
+                    <SolidColorBrush x:Key="LoginTitleTint" Color="#BDE6F0FD" />
+                    <SolidColorBrush x:Key="LoginInk" Color="#20283C" />
+                    <SolidColorBrush x:Key="LoginMuted" Color="#66738D" />
+                    <SolidColorBrush x:Key="LoginSurface" Color="#C9F9FBFF" />
+                    <SolidColorBrush x:Key="LoginStroke" Color="#BBC8DF" />
+                    <SolidColorBrush x:Key="LoginBlue" Color="#1559CE" />
+                    <SolidColorBrush x:Key="LoginOnBlue" Color="White" />
+                    <x:Double x:Key="LoginTextureOpacity">0.85</x:Double>
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="HighContrast">
+                    <SolidColorBrush x:Key="LoginBackdrop" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="LoginTitleTint" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="LoginInk" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="LoginMuted" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="LoginSurface" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="LoginStroke" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="LoginBlue" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="LoginOnBlue" Color="{ThemeResource SystemColorHighlightTextColor}" />
+                    <x:Double x:Key="LoginTextureOpacity">0</x:Double>
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

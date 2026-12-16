@@ -39,6 +39,20 @@ function Invoke-DotNet([string[]]$Arguments) {
     }
 }
 
+function Publish-PanelRuntime([string]$Path) {
+    $node = Get-Command node.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+    if (!$node) { throw 'Publishing the panel engine requires Node.js 24 x64.' }
+    $info = & $node.Source -p 'JSON.stringify({version:process.versions.node,architecture:process.arch})' | ConvertFrom-Json
+    if ($LASTEXITCODE -ne 0 -or $info.architecture -ne 'x64' -or $info.version -notmatch '^24\.') {
+        throw 'Publishing the panel engine requires Node.js 24 x64.'
+    }
+    $runtime = Join-Path $Path 'PanelEngine\runtime'
+    Assert-DrivePath $runtime
+    New-Item -ItemType Directory -Path $runtime -Force | Out-Null
+    Copy-Item -LiteralPath $node.Source -Destination (Join-Path $runtime 'node.exe') -Force
+    $info | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $runtime 'version.json') -Encoding UTF8
+}
+
 $root = Split-Path -Parent $PSScriptRoot
 $dotnetExe = [IO.Path]::GetFullPath($DotNetPath)
 Assert-DrivePath $root
@@ -113,6 +127,7 @@ try {
             $publishDir = Join-Path $artifacts "publish\WinUI3Starter\$($Configuration.ToLowerInvariant())_win-x64"
             Assert-DrivePath $publishDir
             Invoke-DotNet @('publish', $project, '-c', $Configuration, '--no-restore', '--disable-build-servers', '-o', $publishDir)
+            Publish-PanelRuntime $publishDir
             Write-Host "Published to $publishDir"
         }
     }

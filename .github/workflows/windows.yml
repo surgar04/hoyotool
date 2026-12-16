@@ -28,11 +28,16 @@ jobs:
       - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24.x'
       - name: Build
         shell: pwsh
         run: |
           if ($env:RELEASE_VERSION) { $env:Version = $env:RELEASE_VERSION }
           ./scripts/dev.ps1 Build -Configuration Release
+      - name: Verify offline panel rules
+        run: node scripts/test-panel-engine.mjs
       - name: Package Windows x64
         if: inputs.version != ''
         shell: pwsh

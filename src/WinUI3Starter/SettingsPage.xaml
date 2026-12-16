@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="WinUI3Starter.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    FontFamily="Microsoft YaHei UI">
+    <Page.Resources>
+        <Style x:Key="SettingsCard" TargetType="Border">
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="21,17" />
+            <Setter Property="Background" Value="{ThemeResource LoginSurface}" />
+            <Setter Property="BorderBrush" Value="{ThemeResource LoginStroke}" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+        <Style x:Key="SettingsTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="19" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{ThemeResource LoginInk}" />
+            <Setter Property="AutomationProperties.HeadingLevel" Value="Level2" />
+        </Style>
+    </Page.Resources>
+    <ScrollViewer HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled"
+                  VerticalScrollBarVisibility="Auto" IsTabStop="False">
+        <StackPanel Margin="23,17,23,25" Spacing="18" MaxWidth="1360">
+            <TextBlock Text="设置" FontSize="27" FontWeight="Bold" Foreground="{ThemeResource LoginInk}"
+                       AutomationProperties.HeadingLevel="Level1" AutomationProperties.AutomationId="SettingsHeading" />
+            <Grid ColumnSpacing="16" RowSpacing="16" SizeChanged="ArrangeSettings">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="1.27*" /></Grid.ColumnDefinitions>
+                <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                <StackPanel x:Name="LeftColumn" Grid.ColumnSpan="2" Spacing="16">
+                    <Border Style="{StaticResource SettingsCard}">
+                        <StackPanel Spacing="12">
+                            <TextBlock Text="设计" Style="{StaticResource SettingsTitle}" />
+                            <ToggleSwitch x:Name="LayoutFusion" Header="布局融合" OffContent="已关闭" OnContent="已启用"
+                                          IsEnabled="False" Toggled="ChangeLayout" AutomationProperties.AutomationId="SettingsLayoutFusion" />
+                            <TextBlock Text="将每款游戏的游戏状态和角色展柜放在同一张卡片中。"
+                                       FontSize="13" TextWrapping="Wrap" Foreground="{ThemeResource LoginMuted}" />
+                            <TextBlock x:Name="LayoutStatus" Visibility="Collapsed" FontSize="13"
+                                       Foreground="{ThemeResource LoginMuted}" TextWrapping="Wrap"
+                                       AutomationProperties.LiveSetting="Polite" />
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource SettingsCard}">
+                        <StackPanel Spacing="12">
+                            <TextBlock Text="账号与数据" Style="{StaticResource SettingsTitle}" />
+                            <Button x:Name="RefreshData" Content="刷新游戏数据" Click="RefreshOverview"
+                                    AutomationProperties.AutomationId="SettingsRefresh" />
+                            <Button x:Name="LoginReport" Content="查看登录结果" Click="OpenLoginReport" />
+                            <Button Content="登录其他账号" Click="SwitchAccount" />
+                            <TextBlock x:Name="AccountStatus" FontSize="13" Foreground="{ThemeResource LoginMuted}"
+                                       TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" Visibility="Collapsed" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+                <Border x:Name="WallpaperCard" Grid.Row="1" Grid.ColumnSpan="2" VerticalAlignment="Top"
+                        Style="{StaticResource SettingsCard}">
+                    <StackPanel Spacing="14">
+                        <TextBlock Text="壁纸" Style="{StaticResource SettingsTitle}" />
+                        <TextBlock x:Name="CurrentWallpaper" FontSize="13" TextWrapping="Wrap"
+                                   Foreground="{ThemeResource LoginMuted}" AutomationProperties.LiveSetting="Polite"
+                                   AutomationProperties.AutomationId="SettingsWallpaperStatus" />
+                        <ProgressRing x:Name="WallpaperLoading" Width="23" Height="23" IsActive="True"
+                                      HorizontalAlignment="Left" AutomationProperties.Name="正在读取壁纸库" />
+                        <ContentPresenter x:Name="PickerHost" />
+                        <StackPanel Orientation="Horizontal" Spacing="9">
+                            <Button x:Name="ApplyWallpaper" Content="应用壁纸" Style="{StaticResource AccentButtonStyle}"
+                                    IsEnabled="False" Click="ApplySelectedWallpaper"
+                                    AutomationProperties.AutomationId="SettingsApplyWallpaper" />
+                            <Button x:Name="ResetWallpaper" Content="恢复默认" IsEnabled="False" Click="RestoreDefaultWallpaper"
+                                    AutomationProperties.AutomationId="SettingsRestoreWallpaper" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

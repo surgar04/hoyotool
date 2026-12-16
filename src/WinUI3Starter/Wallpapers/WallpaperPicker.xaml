@@ -1,0 +1,25 @@
+<UserControl x:Class="WinUI3Starter.Wallpapers.WallpaperPicker"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel Spacing="14" MinWidth="250">
+        <ComboBox x:Name="Projects" Header="本机壁纸" PlaceholderText="选择壁纸" DisplayMemberPath="Label"
+                  HorizontalAlignment="Stretch" AutomationProperties.AutomationId="WallpaperProjects" />
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Content="打开文件" Click="PickFile" />
+            <Button Content="打开项目文件夹" Click="PickFolder" />
+        </StackPanel>
+        <TextBlock x:Name="Status" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                   AutomationProperties.LiveSetting="Polite" />
+        <ComboBox x:Name="FrameRate" Header="场景帧率上限" HorizontalAlignment="Stretch">
+            <ComboBoxItem Content="15 FPS" />
+            <ComboBoxItem Content="30 FPS" />
+            <ComboBoxItem Content="60 FPS" />
+        </ComboBox>
+        <StackPanel Spacing="3">
+            <CheckBox x:Name="Muted" Content="静音" />
+            <CheckBox x:Name="SceneScripts" Content="运行场景自带的脚本" />
+            <TextBlock Text="请仅为信任的壁纸启用脚本。" FontSize="12"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+        </StackPanel>
+    </StackPanel>
+</UserControl>
