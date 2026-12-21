@@ -35,7 +35,7 @@ Build 和 Run 默认使用 Debug，Publish 默认使用 Release。用 -Configura
 
 构建需要 .NET 10 SDK 和 Node.js 24 x64。角色头像、角色面板图片、评分与伤害计算引擎、Node 运行时、以及祈愿角色素材由 `scripts/package-resources.ps1` 从素材库生成独立 ZIP。程序目录只携带界面资源及 `Assets/resource-pack.json`，该清单记录每个文件和归档的 SHA-256，首次启动会在登录前自动准备与当前应用版本匹配的资源。
 
-本地生成的资源附件位于 `artifacts/resource-bundle/hoyotool-resources.zip`。需要将某个资源版本上传至私库时，运行：
+本地生成的资源附件位于 `artifacts/resource-bundle/hoyotool-resources.zip`。需要将某个资源版本上传至 GitHub 仓库时，运行：
 
 ```powershell
 ./scripts/publish-resource-pack.ps1 -UseGitCredential
@@ -43,7 +43,7 @@ Build 和 Run 默认使用 Debug，Publish 默认使用 Release。用 -Configura
 
 资源附件使用 `resources-<归档摘要>` 标签，作为独立的预发布资源版本上传。CI 会先发布并核验匹配的资源附件，再上传正式应用包。资源标签不作为应用版本参与更新判断。
 
-首次准备时，如已配置仓库访问授权，下载会自动开始，并支持暂停、续传、完整性校验与安装进度显示。没有私库访问权限时，登录前可选择本机 GitHub 授权或填写只读令牌，也可从仓库下载对应的资源 ZIP 并在浮窗离线导入。资源原子安装于本机用户数据目录 `HoYoTool/Resources/packs/<内容版本>`；程序更新、回滚及资源自定义覆盖可以独立保留。
+首次准备时，应用会从公开 GitHub 仓库自动下载资源，支持暂停、续传、完整性校验与安装进度显示，无需 GitHub 账号或令牌。也可从仓库下载对应的资源 ZIP 并在浮窗离线导入。资源原子安装于本机用户数据目录 `HoYoTool/Resources/packs/<内容版本>`；程序更新、回滚及资源自定义覆盖可以独立保留。
 
 ## 自动构建与发布
 
@@ -57,9 +57,9 @@ Build 和 Run 默认使用 Debug，Publish 默认使用 Release。用 -Configura
 
 正式发布包在导航栏提供「软件更新」。默认每次启动和每六小时检查 GitHub Releases，发现更高版本后自动下载。下载支持取消、服务器允许时续传、SHA-256 完整性校验及发布版本清单核对。下载完成后可以立即安装并重启，也可以在下次启动时自动安装。正式版和预发布版使用 SemVer 比较并按所选频道筛选。
 
-### 私有仓库访问
+### 仓库访问
 
-`surgar04/hoyotool` 是私有仓库，GitHub 的发布列表和二进制附件需要访问权限。首次启动可在资源准备窗口启用「使用本机 GitHub 登录」（需要已登录的 Git/Git Credential Manager），也可以使用限定到该仓库、具有 **Contents: Read-only** 权限的 [Fine-grained personal access token](https://github.com/settings/personal-access-tokens/new)。资源下载和应用更新共享这项授权。令牌由当前 Windows 用户的 DPAPI 加密保存，不会编入发布包，也不会随附件重定向发送给其他主机。软件更新中可以随时清除令牌或关闭 Git 登录选项。
+`surgar04/hoyotool` 是公开仓库，普通用户可直接访问发布列表、程序包及资源附件，无需登录 GitHub。应用保留可选的 GitHub 授权方式以应对匿名 API 配额等访问限制。令牌由当前 Windows 用户的 DPAPI 加密保存，不会编入发布包，也不会随附件重定向发送给其他主机。软件更新中可以随时清除令牌或关闭 Git 登录选项。
 
 ### 安装与回滚
 
