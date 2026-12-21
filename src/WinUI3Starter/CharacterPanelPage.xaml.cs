@@ -78,13 +78,14 @@ public sealed partial class CharacterPanelPage : Page
             Board.Show(_view);
             StatePanel.Visibility = Visibility.Collapsed;
             PanelScroller.Visibility = Visibility.Visible;
+            Motion.Reveal(Board, 0, 12);
             ShareButton.IsEnabled = true;
         }
         catch (OperationCanceledException) when (ct.IsCancellationRequested) { }
         catch (HoyolabException error)
         {
             ShowLoadError(error.Code is ErrorCode.Expired or ErrorCode.Verification
-                ? "账号需要重新验证，请到设置页重新登录。" : "HoYoLAB 暂未返回这个角色的面板，请重试。", ct);
+                ? "账号需要重新验证，请点击右上角切换账号重新登录。" : "HoYoLAB 暂未返回这个角色的面板，请重试。", ct);
         }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException or HttpRequestException or System.Text.Json.JsonException or OperationCanceledException)
         {

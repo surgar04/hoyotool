@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <TargetFramework>net10.0</TargetFramework>
+        <Platforms>x64</Platforms>
+        <PlatformTarget>x64</PlatformTarget>
+    </PropertyGroup>
+    <ItemGroup>
+        <Compile Include="../../src/WinUI3Starter/Updates/UpdateModels.cs" Link="UpdateModels.cs" />
+        <Compile Include="../../src/WinUI3Starter/Updates/GitHubReleaseClient.cs" Link="GitHubReleaseClient.cs" />
+        <Compile Include="../../src/WinUI3Starter/CheckIns/DailyCheckInPolicy.cs" Link="DailyCheckInPolicy.cs" />
+    </ItemGroup>
+</Project>

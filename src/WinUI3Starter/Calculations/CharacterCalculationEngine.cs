@@ -17,7 +17,7 @@ public sealed class CharacterCalculationEngine
     public CharacterCalculationEngine(string? engineDirectory = null, string? nodeExecutable = null)
     {
         _engineDirectory = Path.GetFullPath(string.IsNullOrWhiteSpace(engineDirectory)
-            ? Path.Combine(AppContext.BaseDirectory, "PanelEngine") : engineDirectory);
+            ? Path.Combine(ResourceLibrary.Root, "PanelEngine") : engineDirectory);
         _nodeExecutable = string.IsNullOrWhiteSpace(nodeExecutable) ? null : nodeExecutable;
     }
 

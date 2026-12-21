@@ -52,8 +52,8 @@ public sealed partial class MainPage : Page
         // 窗口变窄时先切换单列表单，避免人物图像被裁到脸部。
         bool compact = size.Width < 760 || size.Width < size.Height;
         VisualStateManager.GoToState(this, compact ? "Compact" : "Desktop", false);
-        ArtworkColumn.MaxWidth = size.Height * 854 / 998;
-        FormScroll.MaxWidth = compact ? 370 : Math.Clamp(size.Height * 0.64, 348, 522);
+        ArtworkColumn.MaxWidth = size.Height * 0.93;
+        FormScroll.MaxWidth = compact ? 390 : Math.Clamp(size.Height * 0.64, 369, 554);
         FormLayout.MinHeight = size.Height;
     }
 
@@ -75,7 +75,7 @@ public sealed partial class MainPage : Page
     private void UpdatePasswordVisibility(bool show)
     {
         PasswordInput.PasswordRevealMode = show ? PasswordRevealMode.Visible : PasswordRevealMode.Hidden;
-        EyeSlash.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
+        RevealGlyph.UriSource = Iconography.AssetUri(show ? "visibility-closed" : "visibility-open");
         string label = show ? "隐藏密码" : "显示密码";
         AutomationProperties.SetName(RevealButton, label);
         ToolTipService.SetToolTip(RevealButton, label);
@@ -91,6 +91,8 @@ public sealed partial class MainPage : Page
     {
         Feedback.Text = message;
         Feedback.Visibility = Visibility.Visible;
+        Motion.Reveal(Feedback, 0, 5);
+        if (field is not null) Motion.Confirm(field);
         _feedbackField = field;
         FrameworkElementAutomationPeer.CreatePeerForElement(Feedback)
             ?.RaiseAutomationEvent(AutomationEvents.LiveRegionChanged);

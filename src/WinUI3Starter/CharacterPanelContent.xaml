@@ -61,7 +61,7 @@
                     <Image Source="{Binding Image}" Width="32" Height="32" Stretch="Uniform" />
                     <FontIcon Visibility="{Binding Fallback}" Glyph="&#xEBE8;" FontSize="17" Foreground="White" />
                 </Grid>
-                <TextBlock FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource Ink}" TextAlignment="Center">
+                <TextBlock FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource Ink}" TextAlignment="Center" TextWrapping="Wrap">
                     <Run Text="{Binding Name}" /><Run Text=" " /><Run Text="{Binding Level}" />
                 </TextBlock>
             </StackPanel>
@@ -150,12 +150,12 @@
         <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
 
         <Border Style="{StaticResource Surface}" MinHeight="360" Background="#A3DCEBFF">
-            <Grid RowDefinitions="*,74" CornerRadius="14">
+            <Grid x:Name="HeroGrid" RowDefinitions="*,74" CornerRadius="14">
                 <Grid Background="#20E4F1FF" CornerRadius="14,14,0,0">
                     <!-- 图像刷按顶部取景。透明立绘的原始尺寸不参与测量，放大时保留头部。 -->
                     <Rectangle Margin="15,0,0,0" IsHitTestVisible="False" AutomationProperties.AccessibilityView="Raw">
                         <Rectangle.Fill>
-                            <ImageBrush ImageSource="{Binding Portrait}" Stretch="UniformToFill" AlignmentY="Top" AlignmentX="Right" />
+                            <ImageBrush ImageSource="{Binding Portrait}" Stretch="{Binding PortraitStretch}" AlignmentY="{Binding PortraitAlignmentY}" AlignmentX="{Binding PortraitAlignmentX}" />
                         </Rectangle.Fill>
                     </Rectangle>
                     <Border HorizontalAlignment="Left" Width="154" IsHitTestVisible="False">
@@ -252,7 +252,7 @@
         <Border x:Name="GearCard" Grid.Row="2" Grid.ColumnSpan="3" Style="{StaticResource Surface}" Padding="14,8,14,12">
             <StackPanel Spacing="9">
                 <Grid ColumnDefinitions="Auto,*" ColumnSpacing="26" MinHeight="34">
-                    <StackPanel Orientation="Horizontal" Spacing="12"><Border Style="{StaticResource HeaderMark}" /><TextBlock Text="{Binding EquipmentKind}" Style="{StaticResource HeaderLabel}" /></StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="12"><Border Style="{StaticResource HeaderMark}" /><BitmapIcon Style="{StaticResource StarIconStyle}" UriSource="{Binding EquipmentIcon}" Width="32" Height="32" /><TextBlock Text="{Binding EquipmentKind}" Style="{StaticResource HeaderLabel}" /></StackPanel>
                     <TextBlock Grid.Column="1" Visibility="{Binding ShowMissing}" Text="{Binding MissingSlots}" Style="{StaticResource SubLabel}" TextWrapping="Wrap" />
                 </Grid>
                 <Grid ColumnDefinitions="*,*" ColumnSpacing="12">

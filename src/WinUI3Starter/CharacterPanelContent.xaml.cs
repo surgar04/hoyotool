@@ -21,6 +21,7 @@ public sealed partial class CharacterPanelContent : UserControl
         StatsRight.ItemsSource = view.Stats.Skip(split).ToArray();
         GearLeft.ItemsSource = view.Pieces.Where((_, index) => index % 2 == 0).ToArray();
         GearRight.ItemsSource = view.Pieces.Where((_, index) => index % 2 != 0).ToArray();
+        ResizeSkillRow();
         SizeSkills(this, new RoutedEventArgs());
     }
 
@@ -56,11 +57,22 @@ public sealed partial class CharacterPanelContent : UserControl
         // 背景属于报告内容。导出透明边距会随图片查看器的主题改变颜色。
         PanelBody.Background = portrait ? (Brush)Resources["ReportBackdrop"] : null;
         PanelBody.Padding = portrait ? new Thickness(14) : default;
+        ResizeSkillRow();
+        SizeSkills(this, new RoutedEventArgs());
+    }
+
+    private void ResizeSkillRow()
+    {
+        int count = _view?.Skills.Count ?? 0;
+        HeroGrid.RowDefinitions[1].Height = new GridLength(count > 4 ? (_portrait ? 150 : 90) : 74);
     }
 
     private void SizeSkills(object sender, RoutedEventArgs args)
     {
         if (_view?.Skills.Count is > 0 && SkillItems.ItemsPanelRoot is ItemsWrapGrid panel && SkillItems.ActualWidth > 0)
-            panel.ItemWidth = Math.Floor(SkillItems.ActualWidth / _view.Skills.Count);
+        {
+            int columns = _portrait && _view.Skills.Count > 4 ? 3 : _view.Skills.Count;
+            panel.ItemWidth = Math.Floor(SkillItems.ActualWidth / columns);
+        }
     }
 }

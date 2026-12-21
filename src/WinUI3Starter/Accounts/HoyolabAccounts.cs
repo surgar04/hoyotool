@@ -5,6 +5,8 @@ using System.Text.Json;
 using System.Text.Unicode;
 using HadalBot.HoYoLab;
 using WinUI3Starter.Calculations;
+using WinUI3Starter.CheckIns;
+using WinUI3Starter.Wishes;
 
 namespace WinUI3Starter.Accounts;
 
@@ -18,7 +20,7 @@ internal sealed class HoyolabAccounts : IDisposable
         Encoder = JavaScriptEncoder.Create(UnicodeRanges.All),
     };
     private readonly HoyolabSdk _sdk = new();
-    private HomeOverviewClient? _overview;
+    private CharacterDataClient? _characters;
     private SqlitePassportStore? _store;
     private LumiPassport? _passport;
 
@@ -41,25 +43,51 @@ internal sealed class HoyolabAccounts : IDisposable
     internal Task<PassportBindingView> SaveAsync(SessionCredentials credentials, CancellationToken cancellationToken) =>
         GetPassport().FinishBindingAsync(OwnerId, credentials, cancellationToken);
 
-    internal async Task<HomeOverview> ReadOverviewAsync(int accountNo, CancellationToken cancellationToken)
-    {
-        var client = _overview ??= new(_sdk);
-        var account = await GetPassport().AccountForRequestAsync(OwnerId, accountNo, cancellationToken);
-        return await client.ReadAsync(account, cancellationToken);
-    }
-
     internal async Task<CharacterRoster> ReadCharacterRosterAsync(int accountNo, Game game, CancellationToken cancellationToken)
     {
-        var client = _overview ??= new(_sdk);
+        var client = _characters ??= new(_sdk);
         var account = await GetPassport().AccountForRequestAsync(OwnerId, accountNo, cancellationToken);
         return await client.ReadRosterAsync(account, game, cancellationToken);
+    }
+
+    internal async Task<WishUpdate> ReadWishHistoryAsync(int accountNo, GameRole role, WishPool pool, string? link,
+        CancellationToken cancellationToken)
+    {
+        var account = await GetPassport().AccountForRequestAsync(OwnerId, accountNo, cancellationToken);
+        if (!account.Roles.Any(item => item.Game == role.Game && item.Uid == role.Uid && item.Region == role.Region))
+            throw new HoyolabException(ErrorCode.Validation, "所选游戏角色已经不在当前绑定账号下。");
+        return await new WishClient(_sdk).UpdateAsync(account, role, pool, link, cancellationToken);
+    }
+
+    /// <summary>查询官方状态后再签到，SDK 的重复签到返回同样作为成功状态处理。</summary>
+    internal async Task<DailyCheckInState> CheckInRoleAsync(int accountNo, GameRole role, bool allowSign, CancellationToken ct)
+    {
+        var account = await GetPassport().AccountForRequestAsync(OwnerId, accountNo, ct);
+        if (!account.Roles.Any(item => item.Game == role.Game && item.Uid == role.Uid && item.Region == role.Region))
+            throw new HoyolabException(ErrorCode.Validation, "游戏角色已不属于当前绑定账号。");
+        var status = await _sdk.Games.CheckInStatusAsync(account, role, ct);
+        if (status.ValueKind != JsonValueKind.Object || !status.TryGetProperty("is_sign", out var signed))
+            throw new HoyolabException(ErrorCode.Response, "官方签到接口未返回今日状态。");
+        bool? already = signed.ValueKind switch
+        {
+            JsonValueKind.True => true,
+            JsonValueKind.False => false,
+            JsonValueKind.Number when signed.TryGetInt32(out int number) && number is 0 or 1 => number == 1,
+            JsonValueKind.String when bool.TryParse(signed.GetString(), out bool value) => value,
+            _ => null
+        };
+        if (already is null) throw new HoyolabException(ErrorCode.Response, "官方签到状态格式无效。");
+        if (already.Value) return DailyCheckInState.AlreadySigned;
+        if (!allowSign) return DailyCheckInState.Waiting;
+        var result = await _sdk.Games.CheckInAsync(account, role, ct);
+        return result.AlreadySigned ? DailyCheckInState.AlreadySigned : DailyCheckInState.Signed;
     }
 
     /// <summary>按正式账号读取某个已拥有角色的面板详情，转换为独立计算引擎的输入。</summary>
     internal async Task<CharacterPanelInput> ReadCharacterPanelAsync(int accountNo, Game game, string characterId,
         CancellationToken cancellationToken)
     {
-        var client = _overview ??= new(_sdk);
+        var client = _characters ??= new(_sdk);
         var account = await GetPassport().AccountForRequestAsync(OwnerId, accountNo, cancellationToken);
         return await client.ReadCharacterPanelAsync(account, game, characterId, cancellationToken);
     }
@@ -206,7 +234,7 @@ internal sealed class HoyolabAccounts : IDisposable
 
     public void Dispose()
     {
-        _overview?.Dispose();
+        _characters?.Dispose();
         try { _store?.Dispose(); }
         finally { _sdk.Dispose(); }
     }

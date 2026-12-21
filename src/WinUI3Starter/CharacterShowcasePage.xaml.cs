@@ -75,16 +75,17 @@ public sealed partial class CharacterShowcasePage : Page
         ElementFilter.SelectedIndex = 0;
         _updatingFilters = false;
         ApplyFilters();
+        Motion.Reveal(CharacterGrid, 0, 10);
     }
 
     private async Task<RosterView> LoadGameAsync(int accountNo, Game game)
     {
         try
         {
-            _library ??= Task.Run(CharacterPortraitLibrary.Load);
+            var libraryTask = _library ??= Task.Run(CharacterPortraitLibrary.Load);
             var accounts = ((App)Application.Current).Accounts;
             var roster = await accounts.ReadCharacterRosterAsync(accountNo, game, _lifetime.Token);
-            var library = await _library;
+            var library = await libraryTask;
             return new(roster.Role is not null, roster.Characters.Select(character =>
                 new ShowcaseCharacterView(game, character, library)).ToArray(), null);
         }
@@ -92,7 +93,7 @@ public sealed partial class CharacterShowcasePage : Page
         catch (HoyolabException error)
         {
             var message = error.Code is ErrorCode.Expired or ErrorCode.Verification
-                ? "账号需要重新验证，请到设置页重新登录。" : "暂时无法读取已拥有角色，请稍后重试。";
+                ? "账号需要重新验证，请点击右上角切换账号重新登录。" : "暂时无法读取已拥有角色，请稍后重试。";
             return new(true, [], message);
         }
         catch (Exception error) when (error is System.IO.IOException or UnauthorizedAccessException or
@@ -168,6 +169,12 @@ public sealed partial class CharacterShowcasePage : Page
         _reloadOnReturn = true;
     }
 
+    internal void InvalidateResources()
+    {
+        _library = null;
+        InvalidateRosters();
+    }
+
     internal async Task StopAsync()
     {
         _lifetime.Cancel();
@@ -180,23 +187,23 @@ public sealed partial class CharacterShowcasePage : Page
 
 internal sealed class ShowcaseCharacterView
 {
-    private static readonly Brush NormalLevelFill = HomeGameView.Brush(0xD9E5F4);
-    private static readonly Brush MilestoneLevelFill = HomeGameView.Brush(0xC5D9F5);
-    private static readonly Brush MilestoneLevelBorder = HomeGameView.Brush(0xA8C2E6);
-    private static readonly Brush InvisibleBorder = HomeGameView.Brush(0, 0);
+    private static readonly Brush NormalLevelFill = UiPalette.Brush(0xD9E5F4);
+    private static readonly Brush MilestoneLevelFill = UiPalette.Brush(0xC5D9F5);
+    private static readonly Brush MilestoneLevelBorder = UiPalette.Brush(0xA8C2E6);
+    private static readonly Brush InvisibleBorder = UiPalette.Brush(0, 0);
     private static readonly Dictionary<string, Brush> PortraitColors = new()
     {
-        ["火"] = HomeGameView.Brush(0xF0D8D2), ["水"] = HomeGameView.Brush(0xCEDFF4),
-        ["风"] = HomeGameView.Brush(0xD4E9E5), ["雷"] = HomeGameView.Brush(0xDBDAF1),
-        ["电"] = HomeGameView.Brush(0xDBDAF1), ["草"] = HomeGameView.Brush(0xDEE9CF),
-        ["冰"] = HomeGameView.Brush(0xDCE8F4), ["岩"] = HomeGameView.Brush(0xEFE4CC),
-        ["量子"] = HomeGameView.Brush(0xDCDFF4), ["虚数"] = HomeGameView.Brush(0xEEE6D2),
-        ["以太"] = HomeGameView.Brush(0xE8DDF2), ["物理"] = HomeGameView.Brush(0xE2E8EE),
+        ["火"] = UiPalette.Brush(0xF0D8D2), ["水"] = UiPalette.Brush(0xCEDFF4),
+        ["风"] = UiPalette.Brush(0xD4E9E5), ["雷"] = UiPalette.Brush(0xDBDAF1),
+        ["电"] = UiPalette.Brush(0xDBDAF1), ["草"] = UiPalette.Brush(0xDEE9CF),
+        ["冰"] = UiPalette.Brush(0xDCE8F4), ["岩"] = UiPalette.Brush(0xEFE4CC),
+        ["量子"] = UiPalette.Brush(0xDCDFF4), ["虚数"] = UiPalette.Brush(0xEEE6D2),
+        ["以太"] = UiPalette.Brush(0xE8DDF2), ["物理"] = UiPalette.Brush(0xE2E8EE),
     };
 
-    private static readonly Brush GenshinFallback = HomeGameView.Brush(0xDCEEF0);
-    private static readonly Brush StarRailFallback = HomeGameView.Brush(0xE2EAFB);
-    private static readonly Brush ZenlessFallback = HomeGameView.Brush(0xF4EBE3);
+    private static readonly Brush GenshinFallback = UiPalette.Brush(0xDCEEF0);
+    private static readonly Brush StarRailFallback = UiPalette.Brush(0xE2EAFB);
+    private static readonly Brush ZenlessFallback = UiPalette.Brush(0xF4EBE3);
 
     private readonly Uri[] _portraits;
     private readonly bool _isMaxRank;
@@ -251,7 +258,7 @@ internal sealed class ShowcaseCharacterView
         return image;
     }
 
-    private static string NormalizeElement(Game game, string source) => (game, source.Trim().ToLowerInvariant()) switch
+    internal static string NormalizeElement(Game game, string source) => (game, source.Trim().ToLowerInvariant()) switch
     {
         (Game.ZenlessZoneZero, "200") or (Game.StarRail, "1") or (_, "physical" or "物理") => "物理",
         (Game.ZenlessZoneZero, "201") or (Game.StarRail, "2") or (_, "fire" or "pyro" or "火") => "火",

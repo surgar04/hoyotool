@@ -11,7 +11,7 @@
                 <Button Click="Return" Background="Transparent" BorderThickness="0" Padding="10,3"
                         AutomationProperties.AutomationId="PanelBack" VerticalAlignment="Center">
                     <StackPanel Orientation="Horizontal" Spacing="11">
-                        <FontIcon Glyph="&#xE72B;" FontSize="18" />
+                        <BitmapIcon Style="{StaticResource StarIconStyle}" Width="22" Height="22" UriSource="ms-appx:///Assets/Icons/action-back.png" />
                         <TextBlock Text="返回角色展柜" FontSize="17" FontWeight="SemiBold" />
                     </StackPanel>
                 </Button>
@@ -19,7 +19,7 @@
                         AutomationProperties.AutomationId="PanelShare" CornerRadius="8" BorderBrush="#347CF4"
                         Background="#74EEFAFF" Foreground="#0648C0" Padding="15,5" MinWidth="163">
                     <StackPanel Orientation="Horizontal" Spacing="8">
-                        <FontIcon Glyph="&#xE72D;" FontSize="18" />
+                        <BitmapIcon Style="{StaticResource StarIconStyle}" Width="22" Height="22" UriSource="ms-appx:///Assets/Icons/action-share.png" />
                         <TextBlock Text="分享分析图" FontSize="17" FontWeight="SemiBold" />
                     </StackPanel>
                 </Button>

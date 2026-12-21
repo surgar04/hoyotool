@@ -12,7 +12,10 @@
             <ResourceDictionary.ThemeDictionaries>
                 <ResourceDictionary x:Key="Default">
                     <SolidColorBrush x:Key="LoginBackdrop" Color="#F5EAF2FD" />
-                    <SolidColorBrush x:Key="LoginTitleTint" Color="#BDE6F0FD" />
+                    <LinearGradientBrush x:Key="LoginTitleTint" StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#E4EFFD" Offset="0" />
+                        <GradientStop Color="#D8E7FC" Offset="1" />
+                    </LinearGradientBrush>
                     <SolidColorBrush x:Key="LoginInk" Color="#20283C" />
                     <SolidColorBrush x:Key="LoginMuted" Color="#66738D" />
                     <SolidColorBrush x:Key="LoginSurface" Color="#C9F9FBFF" />
@@ -20,6 +23,7 @@
                     <SolidColorBrush x:Key="LoginBlue" Color="#1559CE" />
                     <SolidColorBrush x:Key="LoginOnBlue" Color="White" />
                     <x:Double x:Key="LoginTextureOpacity">0.85</x:Double>
+                    <x:Boolean x:Key="StarIconMonochrome">False</x:Boolean>
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="HighContrast">
                     <SolidColorBrush x:Key="LoginBackdrop" Color="{ThemeResource SystemColorWindowColor}" />
@@ -31,8 +35,18 @@
                     <SolidColorBrush x:Key="LoginBlue" Color="{ThemeResource SystemColorHighlightColor}" />
                     <SolidColorBrush x:Key="LoginOnBlue" Color="{ThemeResource SystemColorHighlightTextColor}" />
                     <x:Double x:Key="LoginTextureOpacity">0</x:Double>
+                    <x:Boolean x:Key="StarIconMonochrome">True</x:Boolean>
                 </ResourceDictionary>
             </ResourceDictionary.ThemeDictionaries>
+            <!-- 蓝金星徽图标使用原始彩色素材；系统高对比度模式由主题提供单色前景。 -->
+            <Style x:Key="StarIconStyle" TargetType="BitmapIcon">
+                <Setter Property="Width" Value="24" />
+                <Setter Property="Height" Value="24" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="ShowAsMonochrome" Value="{ThemeResource StarIconMonochrome}" />
+                <Setter Property="IsHitTestVisible" Value="False" />
+                <Setter Property="AutomationProperties.AccessibilityView" Value="Raw" />
+            </Style>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

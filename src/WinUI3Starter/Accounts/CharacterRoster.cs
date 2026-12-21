@@ -13,7 +13,7 @@ internal sealed record CharacterRoster(GameRole? Role, IReadOnlyList<OwnedCharac
 /// <summary>只索引公开素材。是否拥有角色、等级和属性仍取自当前账号的官方角色列表。</summary>
 internal sealed class CharacterPortraitLibrary
 {
-    private readonly string _directory = Path.Combine(AppContext.BaseDirectory, "Assets", "Characters");
+    private readonly string _directory = Path.Combine(ResourceLibrary.Root, "Assets", "Characters");
     private readonly Dictionary<string, Dictionary<string, CharacterAsset>> _games;
 
     private CharacterPortraitLibrary(Dictionary<string, Dictionary<string, CharacterAsset>> games)
@@ -25,7 +25,7 @@ internal sealed class CharacterPortraitLibrary
     {
         try
         {
-            using var file = File.OpenRead(Path.Combine(AppContext.BaseDirectory, "Assets", "Characters", "manifest.json"));
+            using var file = File.OpenRead(Path.Combine(ResourceLibrary.Root, "Assets", "Characters", "manifest.json"));
             var catalog = JsonSerializer.Deserialize<PortraitManifest>(file);
             if (catalog is { Schema: 1, Games: not null })
                 return new(catalog.Games);
@@ -43,9 +43,11 @@ internal sealed class CharacterPortraitLibrary
         {
             var folder = $"{gameKey}/{character.Id}";
             var portraits = Find(game, character.Id)?.Portraits;
+            if (ResourceLibrary.Override($"Assets/Characters/{folder}/face-q.png") is { } customQ) result.Add(customQ);
             AddIfPresent(result, IndexedPath(portraits, "face-q", $"{folder}/face-q.png"));
             // 本地补图按游戏和角色 ID 寻址。即使上游索引尚未收录该角色，也能直接使用。
             AddIfPresent(result, $"overrides/{folder}/face-q.png");
+            if (ResourceLibrary.Override($"Assets/Characters/{folder}/face.png") is { } customFace) result.Add(customFace);
             AddIfPresent(result, IndexedPath(portraits, "face", $"{folder}/face.png"));
         }
         if (character.OfficialPortrait is { } official)
@@ -55,8 +57,10 @@ internal sealed class CharacterPortraitLibrary
 
     private void AddIfPresent(List<Uri> result, string? path)
     {
-        if (path is not null && File.Exists(Path.Combine(_directory, path)))
-            result.Add(new Uri($"ms-appx:///Assets/Characters/{path}"));
+        if (path is null) return;
+        if (ResourceLibrary.Override($"Assets/Characters/{path}") is { } custom) result.Add(custom);
+        if (File.Exists(Path.Combine(_directory, path)))
+            result.Add(new Uri(Path.Combine(_directory, path)));
     }
 
     private static string? IndexedPath(Dictionary<string, PortraitAsset>? portraits, string variant, string expected) =>

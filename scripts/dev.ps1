@@ -1,7 +1,7 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [Parameter(Position = 0)]
-    [ValidateSet('Restore', 'Build', 'Run', 'Publish', 'UpdateLock')]
+    [ValidateSet('Restore', 'Build', 'Run', 'Publish', 'UpdateLock', 'TestUpdates')]
     [string]$Task = 'Build',
 
     [ValidateSet('Debug', 'Release')]
@@ -39,20 +39,26 @@ function Invoke-DotNet([string[]]$Arguments) {
     }
 }
 
-function Publish-PanelRuntime([string]$Path) {
-    $node = Get-Command node.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
-    if (!$node) { throw 'Publishing the panel engine requires Node.js 24 x64.' }
-    $info = & $node.Source -p 'JSON.stringify({version:process.versions.node,architecture:process.arch})' | ConvertFrom-Json
-    if ($LASTEXITCODE -ne 0 -or $info.architecture -ne 'x64' -or $info.version -notmatch '^24\.') {
-        throw 'Publishing the panel engine requires Node.js 24 x64.'
+function Install-ResourceDescriptor([string]$Path) {
+    # 增量构建可保留旧版内容；仅清理当前项目的明确业务资源目录，避免旧素材进入精简包。
+    Assert-DrivePath $Path
+    $outputRoot = [IO.Path]::GetFullPath($Path).TrimEnd('\')
+    foreach ($relative in @('Assets\Characters','Assets\PanelMedia','Assets\GameData','Assets\Map','Assets\MapRecognition','Assets\Wallpapers','Assets\Wiki','Assets\Settings','PanelEngine')) {
+        $candidate = [IO.Path]::GetFullPath((Join-Path $outputRoot $relative))
+        if (!$candidate.StartsWith($outputRoot + '\', [StringComparison]::OrdinalIgnoreCase)) { throw "Invalid output path: $candidate" }
+        if (Test-Path -LiteralPath $candidate -PathType Container) {
+            Assert-DrivePath $candidate
+            $resolved = (Resolve-Path -LiteralPath $candidate).Path
+            if (!$resolved.StartsWith($outputRoot + '\', [StringComparison]::OrdinalIgnoreCase)) { throw "Invalid resource output: $resolved" }
+            Remove-Item -LiteralPath $resolved -Recurse -Force
+        }
     }
-    $runtime = Join-Path $Path 'PanelEngine\runtime'
-    Assert-DrivePath $runtime
-    New-Item -ItemType Directory -Path $runtime -Force | Out-Null
-    Copy-Item -LiteralPath $node.Source -Destination (Join-Path $runtime 'node.exe') -Force
-    $info | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $runtime 'version.json') -Encoding UTF8
+    foreach ($relative in @('Assets\resource-manifest.json','Assets\Home\ZenlessNames.json')) {
+        $candidate = Join-Path $outputRoot $relative
+        if (Test-Path -LiteralPath $candidate -PathType Leaf) { Remove-Item -LiteralPath $candidate -Force }
+    }
+    Copy-Item -LiteralPath (Join-Path $artifacts 'resource-bundle\resource-pack.json') -Destination (Join-Path $Path 'Assets\resource-pack.json') -Force
 }
-
 $root = Split-Path -Parent $PSScriptRoot
 $dotnetExe = [IO.Path]::GetFullPath($DotNetPath)
 Assert-DrivePath $root
@@ -115,19 +121,33 @@ try {
     }
 
     Invoke-DotNet ($restore + '--locked-mode')
+    if ($Task -in @('Build','Run','Publish')) { & (Join-Path $root 'scripts\package-resources.ps1') }
     switch ($Task) {
         'Build' {
             Invoke-DotNet @('build', $solution, '-c', $Configuration, '--no-restore', '--disable-build-servers')
+            Install-ResourceDescriptor (Join-Path $artifacts "bin\WinUI3Starter\$($Configuration.ToLowerInvariant())_win-x64")
+        }
+        'TestUpdates' {
+            Invoke-DotNet @('run', '--project', (Join-Path $root 'tests\UpdateChecks\UpdateChecks.csproj'), '-c', $Configuration, '--no-restore')
+            & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $root 'scripts\test-update-transactions.ps1')
+            if ($LASTEXITCODE -ne 0) { throw 'Update transaction tests failed.' }
         }
         'Run' {
             Invoke-DotNet @('build', $solution, '-c', $Configuration, '--no-restore', '--disable-build-servers')
+            Install-ResourceDescriptor (Join-Path $artifacts "bin\WinUI3Starter\$($Configuration.ToLowerInvariant())_win-x64")
             Invoke-DotNet @('run', '--project', $project, '-c', $Configuration, '--no-build', '--no-restore')
         }
         'Publish' {
             $publishDir = Join-Path $artifacts "publish\WinUI3Starter\$($Configuration.ToLowerInvariant())_win-x64"
             Assert-DrivePath $publishDir
             Invoke-DotNet @('publish', $project, '-c', $Configuration, '--no-restore', '--disable-build-servers', '-o', $publishDir)
-            Publish-PanelRuntime $publishDir
+            Install-ResourceDescriptor $publishDir
+            # 安装清单仅随正式发布目录分发，开发构建不会被更新器误认为可替换的安装目录。
+            $version = [Environment]::GetEnvironmentVariable('Version')
+            if ([string]::IsNullOrWhiteSpace($version)) { $version = '0.0.0-dev' }
+            if ($version -notmatch '^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$') { throw 'Invalid release version.' }
+            $marker = @{ schemaVersion = 1; product = 'HoYoTool'; version = $version; runtime = 'win-x64'; entryPoint = 'WinUI3Starter.exe' }
+            [IO.File]::WriteAllText((Join-Path $publishDir '.hoyotool-install.json'), ($marker | ConvertTo-Json), [Text.UTF8Encoding]::new($false))
             Write-Host "Published to $publishDir"
         }
     }

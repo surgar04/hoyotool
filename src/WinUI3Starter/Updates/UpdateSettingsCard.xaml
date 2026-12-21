@@ -1,0 +1,65 @@
+<UserControl x:Class="WinUI3Starter.Updates.UpdateSettingsCard"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel Spacing="11">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <BitmapIcon Style="{StaticResource StarIconStyle}" Width="27" Height="27" UriSource="ms-appx:///Assets/Icons/action-download.png" />
+            <TextBlock Text="软件更新" FontSize="20" FontWeight="SemiBold" Foreground="{ThemeResource LoginInk}" />
+        </StackPanel>
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+            <StackPanel Spacing="4">
+                <TextBlock Text="当前版本" FontSize="12" Foreground="{ThemeResource LoginMuted}" />
+                <TextBlock x:Name="CurrentVersion" FontSize="25" FontWeight="Bold" Foreground="{ThemeResource LoginInk}" AutomationProperties.AutomationId="UpdateCurrentVersion" />
+            </StackPanel>
+            <Border Grid.Column="1" CornerRadius="8" Padding="10,5" Background="#D4E5F8" VerticalAlignment="Center">
+                <TextBlock x:Name="BuildKind" FontSize="12" Foreground="#20599F" FontWeight="SemiBold" />
+            </Border>
+        </Grid>
+        <Border Padding="12" CornerRadius="9" Background="#C4E4EDFA" BorderBrush="#A6BBD0E7" BorderThickness="1">
+            <StackPanel Spacing="7">
+                <TextBlock x:Name="Status" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="{ThemeResource LoginInk}"
+                           AutomationProperties.AutomationId="UpdateStatus" AutomationProperties.LiveSetting="Polite" />
+                <TextBlock x:Name="Latest" FontSize="13" Foreground="{ThemeResource LoginBlue}" TextWrapping="Wrap" />
+                <TextBlock x:Name="LastCheck" FontSize="12" Foreground="{ThemeResource LoginMuted}" TextWrapping="Wrap" />
+                <ProgressBar x:Name="Progress" Height="5" Visibility="Collapsed" />
+                <TextBlock x:Name="ProgressLabel" FontSize="12" Foreground="{ThemeResource LoginMuted}" Visibility="Collapsed" />
+            </StackPanel>
+        </Border>
+        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="8" RowSpacing="7">
+            <Button x:Name="CheckButton" Click="CheckClicked" HorizontalAlignment="Stretch" AutomationProperties.AutomationId="UpdateCheck">
+                <StackPanel Orientation="Horizontal" Spacing="6"><BitmapIcon Style="{StaticResource StarIconStyle}" Width="20" Height="20" UriSource="ms-appx:///Assets/Icons/action-refresh.png" /><TextBlock Text="检查更新" VerticalAlignment="Center" /></StackPanel>
+            </Button>
+            <Button x:Name="DownloadButton" Grid.Column="1" Click="DownloadClicked" HorizontalAlignment="Stretch" AutomationProperties.AutomationId="UpdateDownload" IsEnabled="False">
+                <StackPanel Orientation="Horizontal" Spacing="6"><BitmapIcon Style="{StaticResource StarIconStyle}" Width="20" Height="20" UriSource="ms-appx:///Assets/Icons/action-download.png" /><TextBlock Text="下载更新" VerticalAlignment="Center" /></StackPanel>
+            </Button>
+            <Button x:Name="InstallButton" Grid.Row="1" Grid.ColumnSpan="2" Click="InstallClicked" Style="{StaticResource AccentButtonStyle}" HorizontalAlignment="Stretch" AutomationProperties.AutomationId="UpdateInstall" Visibility="Collapsed" Content="立即安装并重启" />
+            <Button x:Name="CancelButton" Grid.Row="2" Grid.Column="0" Click="CancelClicked" HorizontalAlignment="Stretch" Content="取消操作" Visibility="Collapsed" />
+            <Button x:Name="RollbackButton" Grid.Row="2" Grid.Column="1" Click="RollbackClicked" HorizontalAlignment="Stretch" Content="恢复上一版本" Visibility="Collapsed" />
+        </Grid>
+        <Expander x:Name="ReleaseNotes" Header="版本说明" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Visibility="Collapsed">
+            <ScrollViewer MaxHeight="190" VerticalScrollBarVisibility="Auto"><TextBlock x:Name="Notes" TextWrapping="Wrap" FontSize="13" IsTextSelectionEnabled="True" Foreground="{ThemeResource LoginInk}" /></ScrollViewer>
+        </Expander>
+        <TextBlock x:Name="InstallResult" Foreground="{ThemeResource LoginMuted}" FontSize="12" TextWrapping="Wrap" Visibility="Collapsed" />
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8"><TextBlock Text="自动检查更新" VerticalAlignment="Center" /><ToggleSwitch Grid.Column="1" x:Name="AutoCheck" AutomationProperties.Name="自动检查更新" OnContent="开启" OffContent="关闭" Toggled="PreferencesChanged" /></Grid>
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8"><TextBlock Text="自动下载更新" VerticalAlignment="Center" /><ToggleSwitch Grid.Column="1" x:Name="AutoDownload" AutomationProperties.Name="自动下载更新" OnContent="开启" OffContent="关闭" Toggled="PreferencesChanged" /></Grid>
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8"><TextBlock Text="下次启动时自动安装" VerticalAlignment="Center" TextWrapping="Wrap" /><ToggleSwitch Grid.Column="1" x:Name="AutoInstall" AutomationProperties.Name="下次启动时自动安装" OnContent="开启" OffContent="关闭" Toggled="PreferencesChanged" /></Grid>
+        <ComboBox x:Name="Channel" Header="更新频道" HorizontalAlignment="Stretch" SelectionChanged="ChannelChanged">
+            <ComboBoxItem Content="正式版（推荐）" />
+            <ComboBoxItem Content="正式版和预发布版" />
+        </ComboBox>
+        <Expander Header="私有仓库更新授权" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+            <StackPanel Spacing="9">
+                <TextBlock x:Name="CredentialStatus" FontSize="12" Foreground="{ThemeResource LoginMuted}" TextWrapping="Wrap" />
+                <ToggleSwitch x:Name="UseGitCredential" Header="使用本机 GitHub 登录" OnContent="开启" OffContent="关闭" Toggled="PreferencesChanged" />
+                <PasswordBox x:Name="TokenBox" Header="GitHub 只读访问令牌" PlaceholderText="填写 GitHub 访问令牌" PasswordRevealMode="Hidden" />
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                    <Button x:Name="SaveTokenButton" Content="保存令牌" Click="SaveTokenClicked" HorizontalAlignment="Stretch" />
+                    <Button x:Name="ClearTokenButton" Grid.Column="1" Content="清除令牌" Click="ClearTokenClicked" HorizontalAlignment="Stretch" />
+                </Grid>
+                <TextBlock Text="仅需要仓库 Contents 的读取权限。令牌由 Windows 加密保存，与 HoYoLAB 登录凭证独立。" FontSize="12" Foreground="{ThemeResource LoginMuted}" TextWrapping="Wrap" />
+                <HyperlinkButton Content="创建 GitHub 只读令牌" NavigateUri="https://github.com/settings/personal-access-tokens/new" />
+            </StackPanel>
+        </Expander>
+        <HyperlinkButton Content="查看 GitHub Releases" NavigateUri="https://github.com/surgar04/hoyotool/releases" />
+    </StackPanel>
+</UserControl>

@@ -31,13 +31,24 @@ internal sealed record CharacterPanelView(
     string Grade, string Score, string Hits, string EquipmentKind, string MissingSlots,
     IReadOnlyList<PanelDisplayGear> Pieces)
 {
+    // 游戏装备类别共用独立图标，装备本身仍使用对应的官方资源图。
+    public Uri EquipmentIcon => Iconography.AssetUri(EquipmentKind switch
+    {
+        "圣遗物" => "equipment-artifact",
+        "遗器" => "equipment-relic",
+        _ => "equipment-disc",
+    });
     public Visibility ShowDamage => Damages.Count == 0 ? Visibility.Collapsed : Visibility.Visible;
     public Visibility ShowDamageStatus => Damages.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
     public Visibility ShowMissing => MissingSlots.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
     public Visibility ShowElement => Element.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
     public Visibility ShowPath => Path.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+    // 绝区零官方长幅立绘完整适配，防止横向裁剪把人物主体留在报告之外。
+    public Stretch PortraitStretch => EquipmentKind == "驱动盘" ? Stretch.Uniform : Stretch.UniformToFill;
+    public AlignmentX PortraitAlignmentX => EquipmentKind == "驱动盘" ? AlignmentX.Center : AlignmentX.Right;
+    public AlignmentY PortraitAlignmentY => EquipmentKind == "驱动盘" ? AlignmentY.Center : AlignmentY.Top;
     public Uri? ElementIcon { get; } = PanelPictures.StatIcon(Element);
-    public Brush ElementColor { get; } = HomeGameView.Brush(Element switch
+    public Brush ElementColor { get; } = UiPalette.Brush(Element switch
     {
         "冰" => 0x20A7E5, "火" => 0xCC5B45, "风" => 0x288F80, "雷" or "电" => 0x7956BD, _ => 0x516388,
     });
@@ -267,7 +278,7 @@ internal static class CharacterPanelPresenter
         1 => "毁灭", 2 => "巡猎", 3 => "智识", 4 => "同谐", 5 => "虚无", 6 => "存护", 7 => "丰饶", 8 => "记忆", 9 => "欢愉", _ => "",
     };
 
-    private static string ZenlessPath(int? key) => key switch
+    internal static string ZenlessPath(int? key) => key switch
     {
         1 => "强攻", 2 => "击破", 3 => "异常", 4 => "支援", 5 => "防护", 6 => "命破", 7 => "锋御", _ => "",
     };
@@ -276,7 +287,7 @@ internal static class CharacterPanelPresenter
     {
         try
         {
-            using var stream = File.OpenRead(Path.Combine(AppContext.BaseDirectory, "PanelEngine", "vendor", "zzz-plugin", "map", asset + ".json"));
+            using var stream = File.OpenRead(Path.Combine(ResourceLibrary.Root, "PanelEngine", "vendor", "zzz-plugin", "map", asset + ".json"));
             using var doc = JsonDocument.Parse(stream);
             return doc.RootElement.EnumerateObject().Where(entry => Text(entry.Value, field) is not null)
                 .ToDictionary(entry => entry.Name, entry => Text(entry.Value, field)!, StringComparer.Ordinal);
@@ -324,8 +335,7 @@ internal static class PanelPictures
         return key is null ? null : Local($"stats/{key}.png");
     }
 
-    internal static Uri? Local(string path) => File.Exists(Path.Combine(AppContext.BaseDirectory, "Assets", "PanelMedia", path))
-        ? new Uri($"ms-appx:///Assets/PanelMedia/{path}") : null;
+    internal static Uri? Local(string path) => ResourcePackStore.Image($"Assets/PanelMedia/{path}");
 
     internal static Uri? Official(string? value)
     {

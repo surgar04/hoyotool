@@ -5,4 +5,7 @@
   <Folder Name="/src/">
     <Project Path="src/WinUI3Starter/WinUI3Starter.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/UpdateChecks/UpdateChecks.csproj" />
+  </Folder>
 </Solution>

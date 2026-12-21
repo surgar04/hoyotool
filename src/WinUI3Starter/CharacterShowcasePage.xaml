@@ -72,7 +72,7 @@
                     <Grid RowDefinitions="*,31">
                         <Border CornerRadius="10,10,0,0" Background="{x:Bind PortraitBrush}">
                             <Grid>
-                                <SymbolIcon Symbol="Contact" Foreground="#66768A9E" Visibility="{x:Bind MissingPortraitVisibility}" />
+                                <BitmapIcon Style="{StaticResource StarIconStyle}" UriSource="ms-appx:///Assets/Icons/feature-companion.png" Width="36" Height="36" Visibility="{x:Bind MissingPortraitVisibility}" />
                                 <Image Source="{x:Bind Portrait}" Stretch="Uniform" Margin="4,4,4,1"
                                        AutomationProperties.AccessibilityView="Raw" />
                             </Grid>
@@ -178,20 +178,17 @@
                             <TextBox x:Name="CharacterSearch" PlaceholderText="搜索角色" TextChanged="SearchChanged"
                                      Padding="37,5,8,5" CornerRadius="6" AutomationProperties.Name="搜索角色"
                                      AutomationProperties.AutomationId="ShowcaseSearch" />
-                            <FontIcon Glyph="&#xE721;" FontSize="17" Margin="11,0,0,0" HorizontalAlignment="Left"
-                                      Foreground="{StaticResource ShowcaseMuted}" IsHitTestVisible="False" />
+                            <BitmapIcon Style="{StaticResource StarIconStyle}" UriSource="ms-appx:///Assets/Icons/action-search.png" Width="22" Height="22" Margin="9,0,0,0" HorizontalAlignment="Left" />
                             <ComboBox x:Name="ElementFilter" Grid.Column="1" HorizontalAlignment="Stretch" MinWidth="0" Padding="37,5,4,5" CornerRadius="6"
                                       SelectionChanged="FilterChanged" AutomationProperties.Name="元素筛选"
                                       AutomationProperties.AutomationId="ShowcaseElement" />
-                            <FontIcon Grid.Column="1" Glyph="&#xE71C;" FontSize="17" Margin="11,0,0,0" HorizontalAlignment="Left"
-                                      Foreground="{StaticResource ShowcaseMuted}" IsHitTestVisible="False" />
+                            <BitmapIcon Grid.Column="1" Style="{StaticResource StarIconStyle}" UriSource="ms-appx:///Assets/Icons/action-filter.png" Width="22" Height="22" Margin="9,0,0,0" HorizontalAlignment="Left" />
                             <ComboBox x:Name="SortOrder" Grid.Column="2" HorizontalAlignment="Stretch" MinWidth="0" Padding="37,5,4,5" CornerRadius="6"
                                       SelectionChanged="FilterChanged" SelectedIndex="0" AutomationProperties.Name="角色排序"
                                       AutomationProperties.AutomationId="ShowcaseSort">
                                 <ComboBoxItem Content="等级从高到低" /><ComboBoxItem Content="等级从低到高" /><ComboBoxItem Content="角色名称" />
                             </ComboBox>
-                            <FontIcon Grid.Column="2" Glyph="&#xE8CB;" FontSize="17" Margin="11,0,0,0" HorizontalAlignment="Left"
-                                      Foreground="{StaticResource ShowcaseMuted}" IsHitTestVisible="False" />
+                            <BitmapIcon Grid.Column="2" Style="{StaticResource StarIconStyle}" UriSource="ms-appx:///Assets/Icons/action-sort.png" Width="22" Height="22" Margin="9,0,0,0" HorizontalAlignment="Left" />
                         </Grid>
                     </Grid>
                 </Border>

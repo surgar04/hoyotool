@@ -1,0 +1,69 @@
+<Page x:Class="WinUI3Starter.DailyCheckInPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:local="using:WinUI3Starter"
+      FontFamily="Microsoft YaHei UI">
+    <ScrollViewer HorizontalScrollMode="Disabled" HorizontalContentAlignment="Stretch" VerticalScrollBarVisibility="Auto">
+        <Grid ColumnDefinitions="*,8*,*">
+        <StackPanel Grid.Column="1" Padding="26,22,26,30" Spacing="18">
+            <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Spacing="5">
+                    <TextBlock Text="每日签到" FontSize="32" FontWeight="Bold" Foreground="#172641"/>
+                    <TextBlock Text="每天 05:30 · 使用电脑当前时区" FontSize="15" Foreground="#465B7B"/>
+                </StackPanel>
+                <Button x:Name="RefreshButton" Grid.Column="1" VerticalAlignment="Center" Padding="13,9"
+                        Click="RefreshCheckIns" AutomationProperties.AutomationId="CheckInRefresh">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <BitmapIcon Style="{StaticResource StarIconStyle}" Width="22" Height="22" UriSource="ms-appx:///Assets/Icons/action-refresh.png"/>
+                        <TextBlock x:Name="RefreshLabel" Text="刷新签到状态" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
+            <Border x:Name="ScheduleCard" Padding="20" Background="#DDF3F7FF" BorderBrush="#F7FFFFFF" BorderThickness="1" CornerRadius="14">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="15">
+                    <BitmapIcon Style="{StaticResource StarIconStyle}" Width="44" Height="44" UriSource="ms-appx:///Assets/Icons/feature-checkin.png"/>
+                    <StackPanel Grid.Column="1" Spacing="5">
+                        <TextBlock Text="本机自动签到" FontSize="20" FontWeight="SemiBold" Foreground="#172641"/>
+                        <TextBlock x:Name="TimeZoneLabel" Text="正在读取系统时区…" Foreground="#465B7B" TextWrapping="Wrap"/>
+                        <TextBlock x:Name="SchedulerLabel" Text="正在准备签到任务…" Foreground="#465B7B" TextWrapping="Wrap"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Spacing="6" VerticalAlignment="Center" HorizontalAlignment="Right">
+                        <TextBlock x:Name="TodayLabel" FontSize="15" FontWeight="SemiBold" HorizontalAlignment="Right" Foreground="#465B7B"/>
+                        <TextBlock x:Name="SummaryLabel" Text="正在读取" FontSize="22" FontWeight="SemiBold" Foreground="#0D59C9" HorizontalAlignment="Right"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="9">
+                <Border Width="5" Height="24" Background="#155EDA" CornerRadius="3"/>
+                <TextBlock Grid.Column="1" Text="今日签到状态" FontSize="23" FontWeight="SemiBold" Foreground="#172641"/>
+                <ProgressRing x:Name="WorkingRing" Grid.Column="2" IsActive="True" Width="25" Height="25"/>
+            </Grid>
+            <ItemsControl x:Name="RoleRows">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate><StackPanel Spacing="10"/></ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="local:DailyCheckInRow">
+                        <Border Padding="17,15" Background="#EAF3F7FE" BorderBrush="#B9CDE8" BorderThickness="1" CornerRadius="13">
+                            <Grid ColumnDefinitions="84,*,Auto" ColumnSpacing="18">
+                                <Image Source="{x:Bind Logo}" Width="78" Height="48" Stretch="Uniform"/>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="5">
+                                    <TextBlock Text="{x:Bind GameName}" FontSize="19" FontWeight="SemiBold" Foreground="#172641"/>
+                                    <TextBlock Text="{x:Bind RoleName}" Foreground="#465B7B" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Text="{x:Bind Detail}" Foreground="#465B7B" TextWrapping="Wrap"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right" Spacing="7">
+                                    <Border Padding="12,6" Background="{x:Bind StatusBackground}" CornerRadius="8" HorizontalAlignment="Right">
+                                        <TextBlock Text="{x:Bind Status}" Foreground="{x:Bind StatusForeground}" FontSize="16" FontWeight="SemiBold"/>
+                                    </Border>
+                                    <TextBlock Text="{x:Bind LastAttempt}" Foreground="#465B7B" FontSize="12" HorizontalAlignment="Right"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</Page>
