@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "mihoyo",
+  "games": [
+    { "game": "Genshin", "list": "list", "name": "name", "portrait": "icon", "rank": "actived_constellation_num" },
+    { "game": "StarRail", "list": "avatar_list", "name": "name", "portrait": "icon", "rank": "rank" },
+    { "game": "ZenlessZoneZero", "list": "avatar_list", "name": "name_mi18n", "portrait": "role_square_url", "rank": "rank" }
+  ],
+  "features": ["characters", "panel", "wishes", "checkin"]
+}
